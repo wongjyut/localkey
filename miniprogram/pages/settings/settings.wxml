@@ -1,0 +1,159 @@
+<view class="settings-page">
+  <!-- Section: Security -->
+  <view class="group-label">安全与锁定</view>
+  <view class="card">
+    <view wx:if="{{biometricsSupported}}" class="setting-row border-bottom">
+      <text class="row-title">使用{{biometricLabel}}解锁</text>
+      <switch checked="{{biometricsEnabled}}" color="#2859DB" bindchange="onBiometricsChange" />
+    </view>
+
+    <picker
+      mode="selector"
+      range="{{autoLockOptions}}"
+      range-key="title"
+      value="{{autoLockIndex}}"
+      bindchange="onAutoLockChange"
+    >
+      <view class="setting-row border-bottom">
+        <text class="row-title">切到后台后锁定</text>
+        <view class="row-right">
+          <text class="row-value">{{autoLockTitle}}</text>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+    </picker>
+
+    <picker
+      mode="selector"
+      range="{{clipboardOptions}}"
+      range-key="title"
+      value="{{clipboardIndex}}"
+      bindchange="onClipboardChange"
+    >
+      <view class="setting-row border-bottom">
+        <text class="row-title">复制密码后清空</text>
+        <view class="row-right">
+          <text class="row-value">{{clipboardTitle}}</text>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+    </picker>
+
+    <view class="setting-row" hover-class="row-hover" bindtap="onOpenChangePwd">
+      <text class="row-title accent">修改主密码</text>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <!-- Section: Backup -->
+  <view class="group-label">数据备份与迁移（共 {{itemCount}} 条记录）</view>
+  <view class="card">
+    <view class="setting-row border-bottom" hover-class="row-hover" bindtap="onOpenExport">
+      <text class="row-title accent">导出加密备份 (.locker)</text>
+      <text class="chevron">›</text>
+    </view>
+    <view class="setting-row" hover-class="row-hover" bindtap="onStartImport">
+      <text class="row-title accent">从微信聊天导入并合并</text>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+  <view class="group-footer">
+    <text>清理微信缓存或换手机会清空本地存储。建议每次新增重要记录后导出 .locker 文件发给「文件传输助手」留底，且与 iOS 版 Locker 完全互通。</text>
+  </view>
+
+  <!-- Section: About -->
+  <view class="group-label">加密说明</view>
+  <view class="card">
+    <view class="info-row border-bottom">
+      <text class="row-title">加密算法</text>
+      <text class="row-value mono">AES-256-GCM</text>
+    </view>
+    <view class="info-row border-bottom">
+      <text class="row-title">密钥派生</text>
+      <text class="row-value mono">PBKDF2-SHA256 (120k)</text>
+    </view>
+    <view class="info-row">
+      <text class="row-title">存储方式</text>
+      <text class="row-value">纯本机离线存储</text>
+    </view>
+  </view>
+
+  <!-- Modal Overlay -->
+  <view wx:if="{{modalType}}" class="modal-mask" catchtap="onCloseModal">
+    <view class="modal-box" catchtap="">
+      <block wx:if="{{modalType === 'changePwd'}}">
+        <text class="modal-title">修改主密码</text>
+        <input
+          class="modal-input mono"
+          type="text"
+          password="{{true}}"
+          placeholder="当前主密码"
+          value="{{currentPwd}}"
+          data-field="currentPwd"
+          bindinput="onInputField"
+        />
+        <input
+          class="modal-input mono"
+          type="text"
+          password="{{true}}"
+          placeholder="新主密码（至少 4 位）"
+          value="{{nextPwd}}"
+          data-field="nextPwd"
+          bindinput="onInputField"
+        />
+        <input
+          class="modal-input mono"
+          type="text"
+          password="{{true}}"
+          placeholder="确认新主密码"
+          value="{{confirmNextPwd}}"
+          data-field="confirmNextPwd"
+          bindinput="onInputField"
+        />
+        <text wx:if="{{modalError}}" class="modal-error">{{modalError}}</text>
+        <view class="modal-actions">
+          <button class="modal-btn cancel" bindtap="onCloseModal">取消</button>
+          <button class="modal-btn confirm" bindtap="onConfirmChangePwd">保存</button>
+        </view>
+      </block>
+
+      <block wx:elif="{{modalType === 'export'}}">
+        <text class="modal-title">设置备份加密密码</text>
+        <text class="modal-desc">导出后可直接转发给「文件传输助手」。导入此文件时需要输入该密码。</text>
+        <input
+          class="modal-input mono"
+          type="text"
+          password="{{true}}"
+          placeholder="备份密码（至少 4 位）"
+          value="{{backupPwd}}"
+          data-field="backupPwd"
+          bindinput="onInputField"
+        />
+        <text wx:if="{{modalError}}" class="modal-error">{{modalError}}</text>
+        <view class="modal-actions">
+          <button class="modal-btn cancel" bindtap="onCloseModal">取消</button>
+          <button class="modal-btn confirm" bindtap="onConfirmExport">生成并转发</button>
+        </view>
+      </block>
+
+      <block wx:elif="{{modalType === 'import'}}">
+        <text class="modal-title">输入备份密码</text>
+        <text class="modal-desc">文件：{{pendingImportName}}。将智能合并记录，不会覆盖本地较新的条目。</text>
+        <input
+          class="modal-input mono"
+          type="text"
+          password="{{true}}"
+          placeholder="备份密码"
+          value="{{backupPwd}}"
+          data-field="backupPwd"
+          bindinput="onInputField"
+        />
+        <text wx:if="{{modalError}}" class="modal-error">{{modalError}}</text>
+        <view class="modal-actions">
+          <button class="modal-btn cancel" bindtap="onCloseModal">取消</button>
+          <button class="modal-btn confirm" bindtap="onConfirmImport">解密并导入</button>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

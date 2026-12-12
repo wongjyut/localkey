@@ -1,0 +1,224 @@
+.detail-page {
+  min-height: 100vh;
+  background-color: var(--canvas);
+  padding: 20rpx 32rpx calc(64rpx + env(safe-area-inset-bottom));
+}
+
+.group-label {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 28rpx 0 12rpx 12rpx;
+}
+
+.card {
+  background-color: var(--surface);
+  border-radius: 24rpx;
+  border: 1rpx solid var(--hairline);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  min-height: 98rpx;
+  padding: 0 26rpx;
+  gap: 12rpx;
+}
+
+.border-bottom {
+  border-bottom: 1rpx solid var(--hairline);
+}
+
+.field-input {
+  flex: 1;
+  height: 98rpx;
+  font-size: 30rpx;
+  color: var(--text-primary);
+}
+
+.placeholder {
+  color: var(--text-muted);
+}
+
+.inline-action {
+  padding: 12rpx 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.inline-action.muted {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Strength Meter */
+.strength-box {
+  padding: 12rpx 26rpx 22rpx;
+  border-top: 1rpx solid var(--hairline);
+}
+
+.strength-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.strength-caption {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.strength-value {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.strength-track {
+  height: 10rpx;
+  border-radius: 5rpx;
+  background-color: var(--surface-elevated);
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  border-radius: 5rpx;
+  transition: width 0.2s ease;
+}
+
+/* Password Generator */
+.gen-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 26rpx;
+  border-top: 1rpx solid var(--hairline);
+}
+
+.gen-toggle-text {
+  font-size: 29rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.gen-arrow {
+  font-size: 25rpx;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.gen-panel {
+  padding: 8rpx 26rpx 26rpx;
+  border-top: 1rpx solid var(--hairline);
+  background-color: var(--surface);
+}
+
+.gen-slider-row {
+  padding: 12rpx 0;
+}
+
+.gen-label {
+  font-size: 27rpx;
+  color: var(--text-primary);
+}
+
+.gen-slider {
+  margin: 10rpx 0 4rpx;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 84rpx;
+}
+
+.switch-row.pad {
+  padding: 10rpx 26rpx;
+}
+
+.row-label {
+  font-size: 30rpx;
+  color: var(--text-primary);
+}
+
+.gen-btn {
+  margin-top: 18rpx;
+  height: 84rpx;
+  font-size: 28rpx;
+}
+
+/* Category Chips */
+.cat-wrap {
+  padding: 22rpx 26rpx;
+}
+
+.cat-label {
+  display: block;
+  font-size: 27rpx;
+  color: var(--text-secondary);
+  margin-bottom: 16rpx;
+}
+
+.cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.cat-chip {
+  padding: 12rpx 24rpx;
+  border-radius: 18rpx;
+  background-color: var(--surface-elevated);
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.cat-chip.active {
+  background-color: var(--brand);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Textarea */
+.textarea-wrap {
+  padding: 20rpx 26rpx;
+}
+
+.field-textarea {
+  width: 100%;
+  min-height: 140rpx;
+  font-size: 29rpx;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* Footer */
+.footer-actions {
+  margin-top: 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.btn-danger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  border-radius: 24rpx;
+  background-color: var(--surface);
+  color: var(--danger);
+  font-size: 30rpx;
+  font-weight: 600;
+  border: 1rpx solid var(--hairline);
+}
+
+.btn-danger::after {
+  border: none;
+}

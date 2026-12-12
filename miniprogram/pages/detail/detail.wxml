@@ -1,0 +1,183 @@
+<view class="detail-page">
+  <!-- Section: Name -->
+  <view class="group-label">名称（必填）</view>
+  <view class="card">
+    <view class="field-row">
+      <input
+        class="field-input"
+        type="text"
+        placeholder="平台或服务名称，如 GitHub"
+        placeholder-class="placeholder"
+        value="{{title}}"
+        bindinput="onTitleInput"
+      />
+    </view>
+  </view>
+
+  <!-- Section: Credentials -->
+  <view class="group-label">账号与密码</view>
+  <view class="card">
+    <view class="field-row border-bottom">
+      <input
+        class="field-input"
+        type="text"
+        placeholder="邮箱或用户名"
+        placeholder-class="placeholder"
+        value="{{username}}"
+        bindinput="onUsernameInput"
+      />
+      <view wx:if="{{username}}" class="inline-action" bindtap="onCopyUsername">
+        <text>复制</text>
+      </view>
+    </view>
+
+    <view class="field-row">
+      <input
+        class="field-input mono"
+        type="text"
+        password="{{!revealPassword}}"
+        placeholder="密码"
+        placeholder-class="placeholder"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+      <view class="inline-action muted" bindtap="onToggleReveal">
+        <text>{{revealPassword ? '隐藏' : '显示'}}</text>
+      </view>
+      <view wx:if="{{password}}" class="inline-action" bindtap="onCopyPassword">
+        <text>复制</text>
+      </view>
+    </view>
+
+    <!-- Strength Meter -->
+    <view wx:if="{{password}}" class="strength-box">
+      <view class="strength-header">
+        <text class="strength-caption">密码强度</text>
+        <text class="strength-value" style="color: {{strengthColor}};">{{strengthLabel}}</text>
+      </view>
+      <view class="strength-track">
+        <view
+          class="strength-fill"
+          style="width: {{strengthScore}}%; background-color: {{strengthColor}};"
+        ></view>
+      </view>
+    </view>
+
+    <!-- Password Generator Accordion -->
+    <view class="gen-toggle" bindtap="onToggleGenerator">
+      <text class="gen-toggle-text">强密码生成器</text>
+      <text class="gen-arrow">{{showGenerator ? '收起' : '展开'}}</text>
+    </view>
+
+    <view wx:if="{{showGenerator}}" class="gen-panel">
+      <view class="gen-slider-row">
+        <text class="gen-label">长度：{{genLength}} 位</text>
+        <slider
+          class="gen-slider"
+          min="8"
+          max="32"
+          step="1"
+          value="{{genLength}}"
+          activeColor="#2859DB"
+          block-size="20"
+          bindchange="onGenLengthChange"
+        />
+      </view>
+      <view class="switch-row">
+        <text class="gen-label">包含大写字母 (A-Z)</text>
+        <switch checked="{{genUppercase}}" color="#2859DB" bindchange="onGenUpperChange" />
+      </view>
+      <view class="switch-row">
+        <text class="gen-label">包含数字 (0-9)</text>
+        <switch checked="{{genDigits}}" color="#2859DB" bindchange="onGenDigitsChange" />
+      </view>
+      <view class="switch-row">
+        <text class="gen-label">包含符号 (!@#$...)</text>
+        <switch checked="{{genSymbols}}" color="#2859DB" bindchange="onGenSymbolsChange" />
+      </view>
+      <button class="btn-primary gen-btn" hover-class="btn-primary-hover" bindtap="onGeneratePassword">
+        {{password ? '生成并替换当前密码' : '生成并填入'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- Section: Organize -->
+  <view class="group-label">整理</view>
+  <view class="card">
+    <view class="cat-wrap border-bottom">
+      <text class="cat-label">分类</text>
+      <view class="cat-chips">
+        <view
+          wx:for="{{categories}}"
+          wx:key="value"
+          class="cat-chip {{category === item.value ? 'active' : ''}}"
+          data-category="{{item.value}}"
+          bindtap="onSelectCategory"
+        >
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="switch-row pad">
+      <text class="row-label">置顶显示</text>
+      <switch checked="{{isPinned}}" color="#2859DB" bindchange="onPinChange" />
+    </view>
+  </view>
+
+  <!-- Section: Additional Info -->
+  <view class="group-label">附加信息（可选）</view>
+  <view class="card">
+    <view class="field-row border-bottom">
+      <input
+        class="field-input mono"
+        type="text"
+        placeholder="绑定手机 / 辅助邮箱"
+        placeholder-class="placeholder"
+        value="{{secondaryContact}}"
+        bindinput="onSecondaryInput"
+      />
+    </view>
+    <view class="field-row border-bottom">
+      <input
+        class="field-input"
+        type="text"
+        placeholder="网址（如 https://...）"
+        placeholder-class="placeholder"
+        value="{{url}}"
+        bindinput="onUrlInput"
+      />
+    </view>
+    <view class="textarea-wrap">
+      <textarea
+        class="field-textarea"
+        placeholder="备注"
+        placeholder-class="placeholder"
+        value="{{notes}}"
+        auto-height
+        maxlength="1000"
+        bindinput="onNotesInput"
+      />
+    </view>
+  </view>
+
+  <!-- Actions -->
+  <view class="footer-actions">
+    <button
+      class="btn-primary {{!canSave ? 'disabled' : ''}}"
+      hover-class="btn-primary-hover"
+      disabled="{{!canSave}}"
+      bindtap="onSave"
+    >
+      {{isEditing ? '保存修改' : '保存到密码库'}}
+    </button>
+
+    <button
+      wx:if="{{isEditing}}"
+      class="btn-danger"
+      hover-class="btn-neutral-hover"
+      bindtap="onDelete"
+    >
+      删除此记录
+    </button>
+  </view>
+</view>

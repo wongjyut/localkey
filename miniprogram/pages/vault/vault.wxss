@@ -1,0 +1,386 @@
+.vault-page {
+  min-height: 100vh;
+  background-color: var(--surface);
+  position: relative;
+  padding-bottom: 180rpx;
+}
+
+.top-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 260rpx;
+  background: linear-gradient(160deg, rgba(40, 89, 219, 0.08) 0%, rgba(40, 89, 219, 0) 65%);
+  pointer-events: none;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 36rpx 22rpx;
+}
+
+.header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 14rpx;
+}
+
+.header-title {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5rpx;
+}
+
+.header-count {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.icon-btn {
+  padding: 14rpx 24rpx;
+  border-radius: 20rpx;
+  background-color: var(--surface-elevated);
+}
+
+.icon-btn-hover {
+  opacity: 0.72;
+}
+
+.icon-btn-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Search & Category Tabs */
+.controls-wrap {
+  position: relative;
+}
+
+.search-box {
+  margin: 0 36rpx;
+  height: 84rpx;
+  padding: 0 24rpx;
+  border-radius: 24rpx;
+  background-color: var(--surface-elevated);
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.search-icon {
+  font-size: 34rpx;
+  color: var(--text-secondary);
+}
+
+.search-input {
+  flex: 1;
+  height: 100%;
+  font-size: 29rpx;
+  color: var(--text-primary);
+}
+
+.search-placeholder {
+  color: var(--text-secondary);
+}
+
+.search-clear {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 24rpx;
+  background-color: var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: var(--text-secondary);
+}
+
+.tabs-scroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-top: 12rpx;
+  border-bottom: 1rpx solid var(--hairline);
+}
+
+.tabs-row {
+  display: flex;
+  align-items: center;
+  padding: 0 28rpx;
+  gap: 12rpx;
+}
+
+.tab-item {
+  position: relative;
+  padding: 20rpx 18rpx 22rpx;
+  flex-shrink: 0;
+}
+
+.tab-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.tab-item.active .tab-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background-color: var(--accent);
+}
+
+/* Empty State */
+.empty-state {
+  padding: 160rpx 64rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.empty-icon-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 36rpx;
+  background-color: var(--surface-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28rpx;
+}
+
+.empty-icon {
+  font-size: 52rpx;
+}
+
+.empty-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 14rpx;
+}
+
+.empty-desc {
+  font-size: 27rpx;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 40rpx;
+}
+
+.empty-cta {
+  min-width: 300rpx;
+}
+
+/* Sections & Rows */
+.list-wrap {
+  padding: 12rpx 36rpx 0;
+}
+
+.section {
+  margin-top: 16rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 0 8rpx;
+}
+
+.section-pin {
+  font-size: 22rpx;
+  color: var(--accent);
+}
+
+.section-title {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.vault-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--hairline);
+  gap: 16rpx;
+}
+
+.row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+}
+
+.avatar {
+  width: 82rpx;
+  height: 82rpx;
+  border-radius: 22rpx;
+  background-color: var(--surface-elevated);
+  border: 1rpx solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-initial {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.badge-google {
+  background-color: #FFFFFF;
+}
+
+.badge-text-google {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #2563EB;
+}
+
+.badge-alipay {
+  background-color: #1677FF;
+}
+
+.badge-netflix {
+  background-color: #111111;
+}
+
+.badge-text-netflix {
+  font-size: 46rpx;
+  font-weight: 900;
+  color: #E50914;
+}
+
+.badge-github {
+  background-color: #1F2328;
+}
+
+.badge-wechat {
+  background-color: #07C160;
+}
+
+.badge-text-white {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.row-title {
+  font-size: 31rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-sub {
+  font-size: 25rpx;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.copy-btn {
+  padding: 14rpx 18rpx;
+  border-radius: 18rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.copy-btn.primary {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.copy-btn.copied {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.action-divider {
+  width: 2rpx;
+  height: 26rpx;
+  background-color: var(--hairline);
+  margin: 0 2rpx;
+}
+
+.list-hint {
+  margin-top: 36rpx;
+  text-align: center;
+  font-size: 23rpx;
+  color: var(--text-muted);
+}
+
+/* Floating Add Button */
+.fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 55rpx;
+  background-color: var(--brand);
+  box-shadow: 0 12rpx 28rpx rgba(40, 89, 219, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.fab-hover {
+  transform: scale(0.94);
+  opacity: 0.9;
+}
+
+.fab-plus {
+  color: #FFFFFF;
+  font-size: 56rpx;
+  font-weight: 300;
+  line-height: 1;
+  margin-top: -4rpx;
+}

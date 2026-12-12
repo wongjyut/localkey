@@ -1,0 +1,196 @@
+<view class="vault-page">
+  <view class="top-glow"></view>
+
+  <!-- Header -->
+  <view class="header">
+    <view class="header-left">
+      <text class="header-title">密码库</text>
+      <text wx:if="{{totalCount > 0}}" class="header-count">{{totalCount}}</text>
+    </view>
+    <view class="header-actions">
+      <view class="icon-btn" hover-class="icon-btn-hover" bindtap="onLockNow">
+        <text class="icon-btn-text">锁定</text>
+      </view>
+      <view class="icon-btn" hover-class="icon-btn-hover" bindtap="onOpenSettings">
+        <text class="icon-btn-text">设置</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Search & Category Filters -->
+  <view wx:if="{{totalCount > 0 || searchText}}" class="controls-wrap">
+    <view class="search-box">
+      <text class="search-icon">⌕</text>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="搜索名称、账号或备注"
+        placeholder-class="search-placeholder"
+        value="{{searchText}}"
+        confirm-type="search"
+        bindinput="onSearchInput"
+      />
+      <view wx:if="{{searchText}}" class="search-clear" bindtap="onClearSearch">
+        <text>×</text>
+      </view>
+    </view>
+
+    <scroll-view class="tabs-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="tabs-row">
+        <view
+          class="tab-item {{selectedCategory === '' ? 'active' : ''}}"
+          data-category=""
+          bindtap="onSelectCategory"
+        >
+          <text class="tab-label">全部</text>
+          <view wx:if="{{selectedCategory === ''}}" class="tab-indicator"></view>
+        </view>
+        <view
+          wx:for="{{categories}}"
+          wx:key="value"
+          class="tab-item {{selectedCategory === item.value ? 'active' : ''}}"
+          data-category="{{item.value}}"
+          bindtap="onSelectCategory"
+        >
+          <text class="tab-label">{{item.label}}</text>
+          <view wx:if="{{selectedCategory === item.value}}" class="tab-indicator"></view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Empty State -->
+  <view wx:if="{{isEmptyResult}}" class="empty-state">
+    <view class="empty-icon-wrap">
+      <text class="empty-icon">{{totalCount === 0 ? '🔑' : '⌕'}}</text>
+    </view>
+    <text class="empty-title">
+      {{totalCount === 0 ? '密码库还是空的' : (searchText ? '没有匹配的记录' : '当前分类暂无记录')}}
+    </text>
+    <text class="empty-desc">
+      {{totalCount === 0 ? '添加第一条记录后，就能在这里一键复制账号和密码。' : (searchText ? '试试其他关键词或切换到「全部」。' : '点击下方按钮添加一条新记录。')}}
+    </text>
+    <button
+      wx:if="{{!searchText}}"
+      class="btn-primary empty-cta"
+      hover-class="btn-primary-hover"
+      bindtap="onAddItem"
+    >
+      + 添加记录
+    </button>
+  </view>
+
+  <!-- List Content -->
+  <view wx:else class="list-wrap">
+    <!-- Pinned Section -->
+    <view wx:if="{{pinnedItems.length > 0}}" class="section">
+      <view class="section-header">
+        <text class="section-pin">★</text>
+        <text class="section-title">置顶</text>
+      </view>
+      <view
+        wx:for="{{pinnedItems}}"
+        wx:key="id"
+        class="vault-row"
+        data-id="{{item.id}}"
+        bindlongpress="onLongPressItem"
+      >
+        <view class="row-main" data-id="{{item.id}}" bindtap="onOpenItem">
+          <view class="avatar badge-{{item.badge}}">
+            <text wx:if="{{item.badge === 'google'}}" class="badge-text-google">G</text>
+            <text wx:elif="{{item.badge === 'alipay'}}" class="badge-text-white">支</text>
+            <text wx:elif="{{item.badge === 'netflix'}}" class="badge-text-netflix">N</text>
+            <text wx:elif="{{item.badge === 'github'}}" class="badge-text-white">GH</text>
+            <text wx:elif="{{item.badge === 'wechat'}}" class="badge-text-white">微</text>
+            <text wx:else class="avatar-initial" style="color: {{item.tint}};">{{item.initial}}</text>
+          </view>
+          <view class="row-text">
+            <text class="row-title">{{item.title}}</text>
+            <text class="row-sub">{{item.subtitle}}</text>
+          </view>
+        </view>
+        <view wx:if="{{item.username || item.password}}" class="row-actions">
+          <view
+            wx:if="{{item.username}}"
+            class="copy-btn {{activeTag === item.userTag ? 'copied' : ''}}"
+            data-id="{{item.id}}"
+            catchtap="onCopyUsername"
+          >
+            <text>{{activeTag === item.userTag ? '✓ 已复制' : '账号'}}</text>
+          </view>
+          <view wx:if="{{item.username && item.password}}" class="action-divider"></view>
+          <view
+            wx:if="{{item.password}}"
+            class="copy-btn primary {{activeTag === item.passTag ? 'copied' : ''}}"
+            data-id="{{item.id}}"
+            catchtap="onCopyPassword"
+          >
+            <text>{{activeTag === item.passTag ? (remainingSeconds > 0 ? '✓ ' + remainingSeconds + 's' : '✓ 已复制') : '密码'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Other Section -->
+    <view wx:if="{{otherItems.length > 0}}" class="section">
+      <view wx:if="{{pinnedItems.length > 0}}" class="section-header">
+        <text class="section-title">其他记录</text>
+      </view>
+      <view
+        wx:for="{{otherItems}}"
+        wx:key="id"
+        class="vault-row"
+        data-id="{{item.id}}"
+        bindlongpress="onLongPressItem"
+      >
+        <view class="row-main" data-id="{{item.id}}" bindtap="onOpenItem">
+          <view class="avatar badge-{{item.badge}}">
+            <text wx:if="{{item.badge === 'google'}}" class="badge-text-google">G</text>
+            <text wx:elif="{{item.badge === 'alipay'}}" class="badge-text-white">支</text>
+            <text wx:elif="{{item.badge === 'netflix'}}" class="badge-text-netflix">N</text>
+            <text wx:elif="{{item.badge === 'github'}}" class="badge-text-white">GH</text>
+            <text wx:elif="{{item.badge === 'wechat'}}" class="badge-text-white">微</text>
+            <text wx:else class="avatar-initial" style="color: {{item.tint}};">{{item.initial}}</text>
+          </view>
+          <view class="row-text">
+            <text class="row-title">{{item.title}}</text>
+            <text class="row-sub">{{item.subtitle}}</text>
+          </view>
+        </view>
+        <view wx:if="{{item.username || item.password}}" class="row-actions">
+          <view
+            wx:if="{{item.username}}"
+            class="copy-btn {{activeTag === item.userTag ? 'copied' : ''}}"
+            data-id="{{item.id}}"
+            catchtap="onCopyUsername"
+          >
+            <text>{{activeTag === item.userTag ? '✓ 已复制' : '账号'}}</text>
+          </view>
+          <view wx:if="{{item.username && item.password}}" class="action-divider"></view>
+          <view
+            wx:if="{{item.password}}"
+            class="copy-btn primary {{activeTag === item.passTag ? 'copied' : ''}}"
+            data-id="{{item.id}}"
+            catchtap="onCopyPassword"
+          >
+            <text>{{activeTag === item.passTag ? (remainingSeconds > 0 ? '✓ ' + remainingSeconds + 's' : '✓ 已复制') : '密码'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="list-hint">
+      <text>长按任意记录可置顶或删除</text>
+    </view>
+  </view>
+
+  <!-- Floating Add Button -->
+  <view
+    wx:if="{{!isEmptyResult || searchText}}"
+    class="fab"
+    hover-class="fab-hover"
+    bindtap="onAddItem"
+  >
+    <text class="fab-plus">+</text>
+  </view>
+</view>

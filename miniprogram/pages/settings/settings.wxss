@@ -1,0 +1,152 @@
+.settings-page {
+  min-height: 100vh;
+  background-color: var(--canvas);
+  padding: 20rpx 32rpx calc(64rpx + env(safe-area-inset-bottom));
+}
+
+.group-label {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 28rpx 0 12rpx 12rpx;
+}
+
+.group-footer {
+  padding: 14rpx 12rpx 0;
+  font-size: 23rpx;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.card {
+  background-color: var(--surface);
+  border-radius: 24rpx;
+  border: 1rpx solid var(--hairline);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.setting-row,
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 98rpx;
+  padding: 0 28rpx;
+}
+
+.border-bottom {
+  border-bottom: 1rpx solid var(--hairline);
+}
+
+.row-hover {
+  background-color: var(--surface-elevated);
+}
+
+.row-title {
+  font-size: 30rpx;
+  color: var(--text-primary);
+}
+
+.row-title.accent {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.row-right {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.row-value {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.chevron {
+  font-size: 34rpx;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+/* Modal */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  z-index: 100;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 620rpx;
+  background-color: var(--surface);
+  border-radius: 28rpx;
+  padding: 36rpx 32rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-desc {
+  font-size: 25rpx;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.modal-input {
+  height: 88rpx;
+  padding: 0 22rpx;
+  border-radius: 18rpx;
+  background-color: var(--surface-elevated);
+  font-size: 29rpx;
+  color: var(--text-primary);
+}
+
+.modal-error {
+  font-size: 25rpx;
+  color: var(--danger);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 8rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 84rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 29rpx;
+  font-weight: 600;
+  border: none;
+}
+
+.modal-btn::after {
+  border: none;
+}
+
+.modal-btn.cancel {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+}
+
+.modal-btn.confirm {
+  background-color: var(--brand);
+  color: #FFFFFF;
+}

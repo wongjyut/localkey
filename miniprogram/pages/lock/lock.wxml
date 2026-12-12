@@ -1,0 +1,77 @@
+<view class="lock-page">
+  <view class="lock-container">
+    <view class="brand-row">
+      <view class="brand-shield">
+        <view class="shield-dot"></view>
+      </view>
+      <text class="brand-name">Locker</text>
+    </view>
+
+    <view class="heading-group">
+      <text class="title">{{isSetupComplete ? '解锁密码库' : '创建密码库'}}</text>
+      <text class="subtitle">{{isSetupComplete ? '输入主密码，查看保存在本机的加密记录。' : '记录仅在本机端到端加密保存，不上传服务器。请设置至少 4 位的主密码并牢记。'}}</text>
+    </view>
+
+    <view class="fields {{shaking ? 'shake' : ''}}">
+      <view class="input-card">
+        <input
+          class="pwd-input mono"
+          type="text"
+          password="{{!showPassword}}"
+          placeholder="{{isSetupComplete ? '主密码' : '设置主密码（至少 4 位）'}}"
+          placeholder-class="input-placeholder"
+          value="{{password}}"
+          confirm-type="{{isSetupComplete ? 'go' : 'next'}}"
+          bindinput="onPasswordInput"
+          bindconfirm="onSubmit"
+        />
+        <view class="eye-btn" bindtap="onToggleShowPassword">
+          <text class="eye-text">{{showPassword ? '隐藏' : '显示'}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{!isSetupComplete}}" class="input-card">
+        <input
+          class="pwd-input mono"
+          type="text"
+          password="{{!showPassword}}"
+          placeholder="再次确认主密码"
+          placeholder-class="input-placeholder"
+          value="{{confirmPassword}}"
+          confirm-type="done"
+          bindinput="onConfirmInput"
+          bindconfirm="onSubmit"
+        />
+      </view>
+
+      <view wx:if="{{errorMessage}}" class="error-text">
+        <text>{{errorMessage}}</text>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button
+        class="btn-primary {{(!canSubmit || busy) ? 'disabled' : ''}}"
+        hover-class="btn-primary-hover"
+        disabled="{{!canSubmit || busy}}"
+        bindtap="onSubmit"
+      >
+        {{isSetupComplete ? '解锁' : '创建密码库'}}
+      </button>
+
+      <button
+        wx:if="{{offersBiometrics}}"
+        class="btn-neutral bio-btn"
+        hover-class="btn-neutral-hover"
+        disabled="{{busy}}"
+        bindtap="onBiometricUnlock"
+      >
+        使用{{biometricLabel}}解锁
+      </button>
+    </view>
+
+    <view class="footnote">
+      <text>AES-256-GCM 本地加密 · 支持与 iOS 版 .locker 备份互通</text>
+    </view>
+  </view>
+</view>

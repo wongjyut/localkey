@@ -1,0 +1,104 @@
+/* Dieter Rams / Apple HIG 4-Tier Design Tokens */
+page {
+  --canvas: #F4F6FB;
+  --surface: #FFFFFF;
+  --surface-elevated: #F0F2F6;
+  --text-primary: #111318;
+  --text-secondary: #666E7A;
+  --text-muted: #98A0AD;
+  --hairline: rgba(0, 0, 0, 0.08);
+  --brand: #2859DB;
+  --accent: #2859DB;
+  --accent-soft: rgba(40, 89, 219, 0.10);
+  --danger: #DC2626;
+  --success: #0FB880;
+  --warning: #EA580C;
+  --shadow-card: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 30rpx;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  page {
+    --canvas: #0C0D0F;
+    --surface: #16171A;
+    --surface-elevated: #26272E;
+    --text-primary: #F3F5F8;
+    --text-secondary: #ADB2BC;
+    --text-muted: #767C87;
+    --hairline: rgba(255, 255, 255, 0.10);
+    --brand: #2859DB;
+    --accent: #8FADFF;
+    --accent-soft: rgba(143, 173, 255, 0.14);
+    --danger: #F87171;
+    --success: #34D399;
+    --warning: #FB923C;
+    --shadow-card: 0 2rpx 10rpx rgba(0, 0, 0, 0.35);
+  }
+}
+
+view, text, input, textarea, button, scroll-view {
+  box-sizing: border-box;
+}
+
+.mono {
+  font-family: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/* Tactile primary & neutral buttons */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  border-radius: 24rpx;
+  background-color: var(--brand);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  border: none;
+  padding: 0 32rpx;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary-hover {
+  opacity: 0.88;
+  transform: scale(0.985);
+}
+
+.btn-primary.disabled {
+  opacity: 0.42;
+}
+
+.btn-neutral {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  border-radius: 24rpx;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  font-size: 30rpx;
+  font-weight: 500;
+  border: 1rpx solid var(--hairline);
+  padding: 0 32rpx;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn-neutral::after {
+  border: none;
+}
+
+.btn-neutral-hover {
+  opacity: 0.85;
+  transform: scale(0.985);
+}

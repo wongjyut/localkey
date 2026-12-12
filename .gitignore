@@ -27,3 +27,6 @@ xcuserdata/
 
 # Local backups / secrets
 *.locker
+
+# WeChat Mini Program private config
+miniprogram/project.private.config.json
