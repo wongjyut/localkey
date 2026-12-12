@@ -1,0 +1,375 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A2FE9A35D927D9A220959B2 /* LockerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAB9D0B4139B2F5FC34BA897 /* LockerApp.swift */; };
+		42F168AF689E3F0C9457930E /* ItemDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A3F30296AD30CE0E3738E5 /* ItemDetailSheet.swift */; };
+		510A4163D9979BA4D875044B /* VaultItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF2355DF1E3EE0365B7CAF6 /* VaultItem.swift */; };
+		59FA9717F3C56D9FC7A93915 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AA5809661C65FB9973B75F9 /* DesignSystem.swift */; };
+		65EC491391C727050C991F9C /* VaultStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ACE92FDE8461F7D695C6D45 /* VaultStore.swift */; };
+		7A087ECA2F5C183BC1648C55 /* VaultListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8256F1C7D9EF5FFF8618264 /* VaultListView.swift */; };
+		9822DDAEAA3F417EF7E206E0 /* PasswordGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B2CBB9A4C36050346B1DC9F /* PasswordGenerator.swift */; };
+		9E66CD9EF6E1CADE8A545303 /* ClipboardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C95137F843F54A2DC772EB40 /* ClipboardService.swift */; };
+		A456FA1CA0E237835D49419E /* SettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCCB8B28545D8AA46D88E313 /* SettingsSheet.swift */; };
+		AFF186762965CA53039DB6FB /* VaultCardRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F45AAA99E83061F79E9AF8 /* VaultCardRow.swift */; };
+		C68450B0F5E797686238C6DB /* CryptoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA07669E29A8B8F4EF8BCC48 /* CryptoService.swift */; };
+		CE36612285DC9363B1FDB67D /* LockScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCA52B6C2A00FC532E00E804 /* LockScreenView.swift */; };
+		E3441B9D16E9901F24C271D0 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D07DA2B526AF16462F39F020 /* KeychainService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		16F45AAA99E83061F79E9AF8 /* VaultCardRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultCardRow.swift; sourceTree = "<group>"; };
+		4AA5809661C65FB9973B75F9 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		4B2CBB9A4C36050346B1DC9F /* PasswordGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordGenerator.swift; sourceTree = "<group>"; };
+		4D246ED96C5F98814B6BDC4C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		88A3F30296AD30CE0E3738E5 /* ItemDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemDetailSheet.swift; sourceTree = "<group>"; };
+		9ACE92FDE8461F7D695C6D45 /* VaultStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultStore.swift; sourceTree = "<group>"; };
+		A1C0CF1244895E6A4920D4D8 /* Locker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Locker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BEF2355DF1E3EE0365B7CAF6 /* VaultItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultItem.swift; sourceTree = "<group>"; };
+		C95137F843F54A2DC772EB40 /* ClipboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardService.swift; sourceTree = "<group>"; };
+		CAB9D0B4139B2F5FC34BA897 /* LockerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockerApp.swift; sourceTree = "<group>"; };
+		CCA52B6C2A00FC532E00E804 /* LockScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenView.swift; sourceTree = "<group>"; };
+		D07DA2B526AF16462F39F020 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		DA07669E29A8B8F4EF8BCC48 /* CryptoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoService.swift; sourceTree = "<group>"; };
+		DCCB8B28545D8AA46D88E313 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
+		F8256F1C7D9EF5FFF8618264 /* VaultListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultListView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		46424DEB6BAF28DFAB2FC1EE /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				C95137F843F54A2DC772EB40 /* ClipboardService.swift */,
+				DA07669E29A8B8F4EF8BCC48 /* CryptoService.swift */,
+				D07DA2B526AF16462F39F020 /* KeychainService.swift */,
+				4B2CBB9A4C36050346B1DC9F /* PasswordGenerator.swift */,
+				9ACE92FDE8461F7D695C6D45 /* VaultStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		5D2B30CD53E6C48F6515353F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4D246ED96C5F98814B6BDC4C /* Info.plist */,
+				CAB9D0B4139B2F5FC34BA897 /* LockerApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6882A20787761A79DFF78963 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1C0CF1244895E6A4920D4D8 /* Locker.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6AD42C84373B478128D04038 = {
+			isa = PBXGroup;
+			children = (
+				7CABB71C73CEE5719BFCAEAD /* Locker */,
+				6882A20787761A79DFF78963 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6B2C79CE4DCF19326DBB8F3F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BEF2355DF1E3EE0365B7CAF6 /* VaultItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		7CABB71C73CEE5719BFCAEAD /* Locker */ = {
+			isa = PBXGroup;
+			children = (
+				5D2B30CD53E6C48F6515353F /* App */,
+				6B2C79CE4DCF19326DBB8F3F /* Models */,
+				46424DEB6BAF28DFAB2FC1EE /* Services */,
+				D507EBDA6CA7725E948C8A17 /* Views */,
+			);
+			path = Locker;
+			sourceTree = "<group>";
+		};
+		D507EBDA6CA7725E948C8A17 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4AA5809661C65FB9973B75F9 /* DesignSystem.swift */,
+				88A3F30296AD30CE0E3738E5 /* ItemDetailSheet.swift */,
+				CCA52B6C2A00FC532E00E804 /* LockScreenView.swift */,
+				DCCB8B28545D8AA46D88E313 /* SettingsSheet.swift */,
+				16F45AAA99E83061F79E9AF8 /* VaultCardRow.swift */,
+				F8256F1C7D9EF5FFF8618264 /* VaultListView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3E70B1906F8C53FF35AE9800 /* Locker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 74ACDBCFCF01F01F0091DD7E /* Build configuration list for PBXNativeTarget "Locker" */;
+			buildPhases = (
+				F8A49673A0EE56B674571DD3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Locker;
+			packageProductDependencies = (
+			);
+			productName = Locker;
+			productReference = A1C0CF1244895E6A4920D4D8 /* Locker.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1461E734CFEB866BFBB99216 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3E70B1906F8C53FF35AE9800 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 79D1A0DAA62DBE5F7E963B33 /* Build configuration list for PBXProject "Locker" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 6AD42C84373B478128D04038;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6882A20787761A79DFF78963 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3E70B1906F8C53FF35AE9800 /* Locker */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F8A49673A0EE56B674571DD3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E66CD9EF6E1CADE8A545303 /* ClipboardService.swift in Sources */,
+				C68450B0F5E797686238C6DB /* CryptoService.swift in Sources */,
+				59FA9717F3C56D9FC7A93915 /* DesignSystem.swift in Sources */,
+				42F168AF689E3F0C9457930E /* ItemDetailSheet.swift in Sources */,
+				E3441B9D16E9901F24C271D0 /* KeychainService.swift in Sources */,
+				CE36612285DC9363B1FDB67D /* LockScreenView.swift in Sources */,
+				1A2FE9A35D927D9A220959B2 /* LockerApp.swift in Sources */,
+				9822DDAEAA3F417EF7E206E0 /* PasswordGenerator.swift in Sources */,
+				A456FA1CA0E237835D49419E /* SettingsSheet.swift in Sources */,
+				AFF186762965CA53039DB6FB /* VaultCardRow.swift in Sources */,
+				510A4163D9979BA4D875044B /* VaultItem.swift in Sources */,
+				7A087ECA2F5C183BC1648C55 /* VaultListView.swift in Sources */,
+				65EC491391C727050C991F9C /* VaultStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		16319DE04E251066C27C9245 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		680F3FC37BF50DD4F319446F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 88K95H659D;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Locker/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.locker.vault;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A7243727B18D25CB18C59D92 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 88K95H659D;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Locker/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.locker.vault;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AE1BFC7F4FD7082C6511A617 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		74ACDBCFCF01F01F0091DD7E /* Build configuration list for PBXNativeTarget "Locker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A7243727B18D25CB18C59D92 /* Debug */,
+				680F3FC37BF50DD4F319446F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		79D1A0DAA62DBE5F7E963B33 /* Build configuration list for PBXProject "Locker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				16319DE04E251066C27C9245 /* Debug */,
+				AE1BFC7F4FD7082C6511A617 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1461E734CFEB866BFBB99216 /* Project object */;
+}
