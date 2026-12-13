@@ -8,6 +8,7 @@ import {
   getPlatformBadge,
   matchItemToHostname,
 } from './models/vault.js';
+import { analytics } from './services/analytics.js';
 import { autofillActiveTab, getActiveTabInfo } from './services/autofill.js';
 import { clipboardService } from './services/clipboard.js';
 import { evaluatePasswordStrength, generatePassword } from './services/password-generator.js';
@@ -175,6 +176,11 @@ async function doAutofill(item) {
   if (!item) return;
   vaultStore.touchSession();
   const res = await autofillActiveTab({ username: item.username, password: item.password });
+  analytics.track('autofill_result', {
+    ok: Boolean(res.ok),
+    filledUser: Boolean(res.filledUser),
+    filledPass: Boolean(res.filledPass),
+  });
   if (res.ok) {
     const parts = [];
     if (res.filledUser) parts.push('账号');
@@ -189,6 +195,7 @@ async function doCopyUsername(item) {
   if (!item || !item.username) return;
   vaultStore.touchSession();
   await clipboardService.copy(item.username, { tag: `${item.id}-user`, clearAfter: 0 });
+  analytics.track('copy_action', { field: 'user' });
   showToast('已复制账号');
 }
 
@@ -197,6 +204,7 @@ async function doCopyPassword(item) {
   vaultStore.touchSession();
   const clearAfter = vaultStore.getClipboardClearSeconds();
   await clipboardService.copy(item.password, { tag: `${item.id}-pass`, clearAfter });
+  analytics.track('copy_action', { field: 'pass' });
   showToast(clearAfter > 0 ? `已复制密码 · ${clearAfter}s 后清空` : '已复制密码');
 }
 
@@ -321,6 +329,7 @@ function renderLockScreen() {
       return;
     }
 
+    analytics.track(isSetup ? 'vault_setup' : 'vault_unlock');
     state.activeTab = await getActiveTabInfo();
     state.selectedIndex = 0;
     state.view = 'vault';
@@ -666,6 +675,7 @@ function renderVaultView() {
 
   document.getElementById('btn-lock-now').addEventListener('click', async () => {
     clipboardService.reset();
+    analytics.track('vault_lock');
     await vaultStore.lock();
     state.lockError = '';
     state.view = 'lock';
@@ -933,6 +943,7 @@ function renderDetailView() {
       includeSymbols: state.genSymbols,
     });
     state.detailRevealPassword = true;
+    analytics.track('password_generated', { length: state.genLength });
     renderDetailView();
     showToast('已生成强密码');
   });
@@ -987,6 +998,7 @@ function renderDetailView() {
       showToast('已保存修改');
     } else {
       await vaultStore.addItem(d);
+      analytics.track('item_created');
       state.searchText = '';
       if (state.selectedCategory) state.selectedCategory = d.category;
       showToast('已添加记录');
@@ -1018,9 +1030,11 @@ function renderDetailView() {
 // Settings & Backup View
 // ============================================================================
 
-function renderSettingsView() {
+async function renderSettingsView() {
   const autoLock = vaultStore.getAutoLockSeconds();
   const clipClear = vaultStore.getClipboardClearSeconds();
+  const stats = await analytics.getStatsSummary();
+  const fillRateText = stats.autofillTotal > 0 ? `${stats.autofillRate}%` : '—';
 
   appEl.innerHTML = `
     <div class="subpage">
@@ -1074,9 +1088,66 @@ function renderSettingsView() {
             采用与 LocalKey iOS / 微信小程序完全一致的加密格式（PBKDF2-HMAC-SHA256 120,000 次 + AES-256-GCM），可直接互导 .localkey / .locker 备份文件。
           </div>
         </div>
+
+        <div class="form-group">
+          <div class="form-label">匿名使用统计</div>
+          <div class="hairline-card">
+            <div class="field-row">
+              <span class="row-label">记录匿名功能使用统计</span>
+              <label class="switch">
+                <input id="s-analytics" type="checkbox" ${stats.enabled ? 'checked' : ''} />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-cell">
+                <span class="stat-val">${stats.unlocks}</span>
+                <span class="stat-lbl">解锁次数</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-val">${fillRateText}</span>
+                <span class="stat-lbl">填充成功率 (${stats.autofillTotal})</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-val">${stats.copies}</span>
+                <span class="stat-lbl">复制账号/密码</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-val">${stats.passwordsGenerated}</span>
+                <span class="stat-lbl">生成强密码</span>
+              </div>
+            </div>
+            <button type="button" class="action-row" id="s-export-stats">
+              <span class="action-row-left">${ICONS.download}<span>导出匿名统计 JSON</span></span>
+              <span class="chevron">›</span>
+            </button>
+          </div>
+          <div class="form-note">
+            仅记录匿名功能计数，绝不采集任何网址、域名、账号、密码或标题。
+          </div>
+        </div>
       </div>
     </div>
   `;
+
+  document.getElementById('s-analytics').addEventListener('change', async (e) => {
+    await analytics.setEnabled(e.target.checked);
+    showToast(e.target.checked ? '已开启匿名使用统计' : '已关闭匿名使用统计');
+  });
+
+  document.getElementById('s-export-stats').addEventListener('click', async () => {
+    const summary = await analytics.getStatsSummary();
+    const blob = new Blob([JSON.stringify(summary, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `localkey-usage-stats-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('已导出匿名统计 JSON');
+  });
 
   document.getElementById('settings-back').addEventListener('click', () => {
     state.view = 'vault';
@@ -1147,6 +1218,7 @@ function renderSettingsView() {
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+        analytics.track('backup_export');
         showToast(`已导出 ${filename}`);
         return true;
       },
@@ -1177,6 +1249,7 @@ importFileInput.addEventListener('change', async () => {
       }
       try {
         const { added, updated } = await vaultStore.importBackupJSON(text, pwd);
+        analytics.track('backup_import', { added, updated });
         showToast(`导入成功：新增 ${added} 条，更新 ${updated} 条`);
         if (state.view === 'vault') render();
         return true;
@@ -1313,6 +1386,8 @@ if (isSidePanelMode && chrome.tabs && chrome.tabs.onActivated && chrome.tabs.onU
 // ============================================================================
 
 async function boot() {
+  await analytics.init();
+  analytics.track('extension_open', { mode: isSidePanelMode ? 'sidepanel' : 'popup' });
   await vaultStore.init();
   state.activeTab = await getActiveTabInfo();
   state.view = vaultStore.isUnlocked ? 'vault' : 'lock';

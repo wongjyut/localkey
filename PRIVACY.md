@@ -4,12 +4,12 @@
 
 **LocalKey** is an offline-first, local encrypted password vault. Your privacy is fundamental to how LocalKey is built.
 
-## 1. Zero Data Collection
+## 1. Privacy-First & Minimal Anonymous Usage Stats
 
-LocalKey **does not collect, store, transmit, sell, or share** any personal data, passwords, browsing history, usage analytics, or telemetry.
+LocalKey **never collects, stores, transmits, sells, or shares** any passwords, usernames, website URLs, domains, item titles, notes, browsing history, or personally identifiable information (PII).
 
-- There are **no backend servers**, **no cloud accounts**, and **no third-party analytics or tracking SDKs**.
 - All vault records are encrypted locally on your device using **PBKDF2-HMAC-SHA256 (120,000 iterations)** and **AES-256-GCM** via your browser's native Web Crypto API.
+- **Anonymous Usage Statistics (Opt-out anytime in Settings)**: To help improve reliability (such as autofill success rate), LocalKey records strictly anonymized, non-identifying feature counters (e.g., unlock count, autofill success/failure boolean, copy count, password generator usage, backup export/import count) under a random install UUID. These counters are stored locally in `chrome.storage.local` and can be turned off at any time in **Settings → Anonymous Usage Statistics**. No URLs, domains, or vault contents are ever included.
 
 ## 2. Local Storage & Session Memory
 
