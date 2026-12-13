@@ -1,39 +1,31 @@
-import {
+const {
+  getBadgeVisual,
   getCategoryTint,
   getItemInitial,
   getPlatformBadge,
   VAULT_CATEGORIES,
-  VaultCategory,
-  VaultItem,
-} from '../../models/vault';
-import { clipboardService } from '../../services/clipboard';
-import { vaultStore } from '../../services/vault-store';
-
-interface DisplayVaultItem extends VaultItem {
-  initial: string;
-  tint: string;
-  badge: string;
-  subtitle: string;
-  userTag: string;
-  passTag: string;
-}
+} = require('../../models/vault');
+const { clipboardService } = require('../../services/clipboard');
+const monitor = require('../../services/monitor');
+const { vaultStore } = require('../../services/vault-store');
 
 Page({
   data: {
     searchText: '',
-    selectedCategory: '' as string, // '' means all
+    selectedCategory: '',
     categories: VAULT_CATEGORIES,
     totalCount: 0,
-    pinnedItems: [] as DisplayVaultItem[],
-    otherItems: [] as DisplayVaultItem[],
+    pinnedItems: [],
+    otherItems: [],
     isEmptyResult: true,
-    activeTag: null as string | null,
+    activeTag: null,
     remainingSeconds: 0,
   },
 
-  unsubscribeClipboard: null as (() => void) | null,
+  unsubscribeClipboard: null,
 
   onLoad() {
+    monitor.log('VaultPage', 'onLoad');
     this.unsubscribeClipboard = clipboardService.subscribe((state) => {
       this.setData({
         activeTag: state.activeTag,
@@ -60,7 +52,7 @@ Page({
   refreshList() {
     const all = vaultStore.getItems();
     const query = this.data.searchText.trim().toLowerCase();
-    const cat = this.data.selectedCategory as VaultCategory | '';
+    const cat = this.data.selectedCategory;
 
     const filtered = all
       .filter((item) => {
@@ -77,15 +69,18 @@ Page({
         if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
         return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
       })
-      .map((item): DisplayVaultItem => ({
-        ...item,
-        initial: getItemInitial(item.title),
-        tint: getCategoryTint(item.category),
-        badge: getPlatformBadge(item.title),
-        subtitle: item.username || item.category,
-        userTag: `${item.id}-user`,
-        passTag: `${item.id}-pass`,
-      }));
+      .map((item) => {
+        const badge = getPlatformBadge(item);
+        return Object.assign({}, item, {
+          initial: getItemInitial(item.title),
+          tint: getCategoryTint(item.category),
+          badge: badge,
+          badgeVisual: getBadgeVisual(badge),
+          subtitle: item.username || item.category,
+          userTag: `${item.id}-user`,
+          passTag: `${item.id}-pass`,
+        });
+      });
 
     const pinnedItems = filtered.filter((x) => x.isPinned);
     const otherItems = filtered.filter((x) => !x.isPinned);
@@ -98,8 +93,8 @@ Page({
     });
   },
 
-  onSearchInput(e: any) {
-    this.setData({ searchText: e.detail.value || '' }, () => {
+  onSearchInput(e) {
+    this.setData({ searchText: (e.detail && e.detail.value) || '' }, () => {
       this.refreshList();
     });
   },
@@ -110,16 +105,16 @@ Page({
     });
   },
 
-  onSelectCategory(e: any) {
-    const cat: string = e.currentTarget.dataset.category || '';
+  onSelectCategory(e) {
+    const cat = e.currentTarget.dataset.category || '';
     const next = this.data.selectedCategory === cat ? '' : cat;
     this.setData({ selectedCategory: next }, () => {
       this.refreshList();
     });
   },
 
-  onOpenItem(e: any) {
-    const id: string = e.currentTarget.dataset.id;
+  onOpenItem(e) {
+    const id = e.currentTarget.dataset.id;
     if (!id) return;
     wx.navigateTo({ url: `/pages/detail/detail?id=${encodeURIComponent(id)}` });
   },
@@ -130,22 +125,22 @@ Page({
     wx.navigateTo({ url: `/pages/detail/detail${query}` });
   },
 
-  onCopyUsername(e: any) {
-    const id: string = e.currentTarget.dataset.id;
+  onCopyUsername(e) {
+    const id = e.currentTarget.dataset.id;
     const item = vaultStore.getItemById(id);
     if (!item || !item.username) return;
     clipboardService.copy(item.username, `${item.id}-user`, 0);
   },
 
-  onCopyPassword(e: any) {
-    const id: string = e.currentTarget.dataset.id;
+  onCopyPassword(e) {
+    const id = e.currentTarget.dataset.id;
     const item = vaultStore.getItemById(id);
     if (!item || !item.password) return;
     clipboardService.copy(item.password, `${item.id}-pass`, vaultStore.getClipboardClearSeconds());
   },
 
-  onLongPressItem(e: any) {
-    const id: string = e.currentTarget.dataset.id;
+  onLongPressItem(e) {
+    const id = e.currentTarget.dataset.id;
     const item = vaultStore.getItemById(id);
     if (!item) return;
 
@@ -165,7 +160,7 @@ Page({
     });
   },
 
-  confirmDelete(item: VaultItem) {
+  confirmDelete(item) {
     wx.showModal({
       title: `删除「${item.title}」？`,
       content: '此操作无法撤销。',

@@ -150,3 +150,33 @@
   background-color: var(--brand);
   color: #FFFFFF;
 }
+
+.diag-scroll {
+  max-height: 460rpx;
+}
+
+.diag-item {
+  padding: 12rpx 14rpx;
+  border-radius: 12rpx;
+  background-color: var(--surface-elevated);
+  margin-bottom: 10rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.diag-meta {
+  font-size: 20rpx;
+  color: var(--text-muted);
+}
+
+.diag-msg {
+  font-size: 23rpx;
+  color: var(--text-primary);
+}
+
+.diag-detail {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+  word-break: break-all;
+}

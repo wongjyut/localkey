@@ -96,12 +96,20 @@
         bindlongpress="onLongPressItem"
       >
         <view class="row-main" data-id="{{item.id}}" bindtap="onOpenItem">
-          <view class="avatar badge-{{item.badge}}">
+          <view
+            class="avatar badge-{{item.badge}}"
+            style="{{item.badgeVisual ? 'background-color:' + item.badgeVisual.bg + ';border-color:transparent;' : ''}}"
+          >
             <text wx:if="{{item.badge === 'google'}}" class="badge-text-google">G</text>
             <text wx:elif="{{item.badge === 'alipay'}}" class="badge-text-white">支</text>
             <text wx:elif="{{item.badge === 'netflix'}}" class="badge-text-netflix">N</text>
             <text wx:elif="{{item.badge === 'github'}}" class="badge-text-white">GH</text>
             <text wx:elif="{{item.badge === 'wechat'}}" class="badge-text-white">微</text>
+            <text
+              wx:elif="{{item.badgeVisual}}"
+              class="avatar-initial"
+              style="color:{{item.badgeVisual.fg}};font-size:{{item.badgeVisual.size}}rpx;"
+            >{{item.badgeVisual.text}}</text>
             <text wx:else class="avatar-initial" style="color: {{item.tint}};">{{item.initial}}</text>
           </view>
           <view class="row-text">
@@ -144,12 +152,20 @@
         bindlongpress="onLongPressItem"
       >
         <view class="row-main" data-id="{{item.id}}" bindtap="onOpenItem">
-          <view class="avatar badge-{{item.badge}}">
+          <view
+            class="avatar badge-{{item.badge}}"
+            style="{{item.badgeVisual ? 'background-color:' + item.badgeVisual.bg + ';border-color:transparent;' : ''}}"
+          >
             <text wx:if="{{item.badge === 'google'}}" class="badge-text-google">G</text>
             <text wx:elif="{{item.badge === 'alipay'}}" class="badge-text-white">支</text>
             <text wx:elif="{{item.badge === 'netflix'}}" class="badge-text-netflix">N</text>
             <text wx:elif="{{item.badge === 'github'}}" class="badge-text-white">GH</text>
             <text wx:elif="{{item.badge === 'wechat'}}" class="badge-text-white">微</text>
+            <text
+              wx:elif="{{item.badgeVisual}}"
+              class="avatar-initial"
+              style="color:{{item.badgeVisual.fg}};font-size:{{item.badgeVisual.size}}rpx;"
+            >{{item.badgeVisual.text}}</text>
             <text wx:else class="avatar-initial" style="color: {{item.tint}};">{{item.initial}}</text>
           </view>
           <view class="row-text">

@@ -1,29 +1,18 @@
-import { randomBytes } from './crypto';
-
-export interface PasswordStrength {
-  score: number; // 0 .. 100 (percent for progress bar)
-  label: string;
-  color: string;
-}
+import { randomBytes } from './crypto.js';
 
 const LOWERCASE = 'abcdefghijklmnopqrstuvwxyz';
 const UPPERCASE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const DIGITS = '0123456789';
 const SYMBOLS = '!@#$%^&*()-_=+[]{};:,.?';
 
-export async function generatePassword(options: {
-  length?: number;
-  includeUppercase?: boolean;
-  includeDigits?: boolean;
-  includeSymbols?: boolean;
-} = {}): Promise<string> {
-  const length = options.length ?? 16;
-  const includeUppercase = options.includeUppercase ?? true;
-  const includeDigits = options.includeDigits ?? true;
-  const includeSymbols = options.includeSymbols ?? true;
+export function generatePassword(options = {}) {
+  const length = typeof options.length === 'number' ? options.length : 16;
+  const includeUppercase = options.includeUppercase !== undefined ? options.includeUppercase : true;
+  const includeDigits = options.includeDigits !== undefined ? options.includeDigits : true;
+  const includeSymbols = options.includeSymbols !== undefined ? options.includeSymbols : true;
 
   let pool = LOWERCASE;
-  const requiredPools: string[] = [LOWERCASE];
+  const requiredPools = [LOWERCASE];
 
   if (includeUppercase) {
     pool += UPPERCASE;
@@ -39,8 +28,8 @@ export async function generatePassword(options: {
   }
 
   const targetLen = Math.max(length, requiredPools.length);
-  const rand = await randomBytes(targetLen * 2);
-  const chars: string[] = [];
+  const rand = randomBytes(targetLen * 2);
+  const chars = [];
 
   for (let i = 0; i < requiredPools.length; i++) {
     const p = requiredPools[i];
@@ -50,7 +39,6 @@ export async function generatePassword(options: {
     chars.push(pool[rand[i] % pool.length]);
   }
 
-  // Fisher-Yates shuffle using remaining random bytes
   for (let i = chars.length - 1; i > 0; i--) {
     const j = rand[targetLen + (i % targetLen)] % (i + 1);
     const tmp = chars[i];
@@ -61,7 +49,7 @@ export async function generatePassword(options: {
   return chars.join('');
 }
 
-export function evaluatePasswordStrength(password: string): PasswordStrength {
+export function evaluatePasswordStrength(password) {
   if (!password) {
     return { score: 0, label: '未输入', color: '#666E7A' };
   }

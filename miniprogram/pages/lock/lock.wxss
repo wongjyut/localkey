@@ -137,3 +137,140 @@
 .shake {
   animation: shakeX 0.36s ease-in-out;
 }
+
+/* Runtime Monitor */
+.monitor-pill {
+  margin: 28rpx auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  padding: 10rpx 22rpx;
+  border-radius: 999rpx;
+  background-color: var(--surface);
+  border: 1rpx solid var(--hairline);
+}
+
+.monitor-pill.has-error {
+  border-color: var(--danger);
+}
+
+.monitor-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background-color: var(--success);
+}
+
+.monitor-pill.has-error .monitor-dot {
+  background-color: var(--danger);
+}
+
+.monitor-pill-text {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.monitor-pill.has-error .monitor-pill-text {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.monitor-mask {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  z-index: 200;
+}
+
+.monitor-sheet {
+  width: 100%;
+  max-height: 75vh;
+  background-color: var(--surface);
+  border-radius: 28rpx 28rpx 0 0;
+  padding: 28rpx 28rpx calc(32rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.monitor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.monitor-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.monitor-head-actions {
+  display: flex;
+  gap: 24rpx;
+}
+
+.monitor-action {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.monitor-action.muted {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.monitor-env {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+.monitor-scroll {
+  max-height: 54vh;
+}
+
+.monitor-empty {
+  padding: 40rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+.monitor-item {
+  padding: 14rpx 16rpx;
+  border-radius: 14rpx;
+  background-color: var(--surface-elevated);
+  margin-bottom: 12rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.monitor-item.level-error {
+  border-left: 6rpx solid var(--danger);
+}
+
+.monitor-item.level-warn {
+  border-left: 6rpx solid var(--warning);
+}
+
+.monitor-meta {
+  font-size: 21rpx;
+  color: var(--text-muted);
+}
+
+.monitor-msg {
+  font-size: 24rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.monitor-detail {
+  font-size: 21rpx;
+  color: var(--text-secondary);
+  word-break: break-all;
+}

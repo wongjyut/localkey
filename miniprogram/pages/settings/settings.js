@@ -1,5 +1,6 @@
-import { AUTO_LOCK_OPTIONS, CLIPBOARD_CLEAR_OPTIONS } from '../../models/vault';
-import { vaultStore } from '../../services/vault-store';
+const { AUTO_LOCK_OPTIONS, CLIPBOARD_CLEAR_OPTIONS } = require('../../models/vault');
+const monitor = require('../../services/monitor');
+const { vaultStore } = require('../../services/vault-store');
 
 Page({
   data: {
@@ -16,9 +17,11 @@ Page({
     clipboardTitle: '30 秒',
 
     itemCount: 0,
+    monitorErrorCount: 0,
+    monitorLogCount: 0,
 
     // Modals
-    modalType: '' as '' | 'changePwd' | 'export' | 'import',
+    modalType: '',
     currentPwd: '',
     nextPwd: '',
     confirmNextPwd: '',
@@ -26,6 +29,8 @@ Page({
     pendingImportText: '',
     pendingImportName: '',
     modalError: '',
+    monitorLogs: [],
+    monitorEnvText: '',
   },
 
   async onShow() {
@@ -41,6 +46,9 @@ Page({
     const clipSec = vaultStore.getClipboardClearSeconds();
     const clipIdx = Math.max(0, CLIPBOARD_CLEAR_OPTIONS.findIndex((o) => o.value === clipSec));
 
+    const snap = monitor.getSnapshot();
+    const env = monitor.getEnvSummary();
+
     this.setData({
       biometricsSupported: cap.supported,
       biometricLabel: cap.label,
@@ -50,16 +58,20 @@ Page({
       clipboardIndex: clipIdx,
       clipboardTitle: CLIPBOARD_CLEAR_OPTIONS[clipIdx].title,
       itemCount: vaultStore.getItems().length,
+      monitorErrorCount: snap.errorCount,
+      monitorLogCount: snap.logs.length,
+      monitorLogs: snap.logs.slice(0, 30),
+      monitorEnvText: `${env.model} · 微信 ${env.wechatVersion} · 基础库 ${env.sdkVersion}`,
     });
   },
 
-  async onBiometricsChange(e: any) {
+  async onBiometricsChange(e) {
     const enabled = Boolean(e.detail.value);
     await vaultStore.setBiometricsEnabled(enabled);
     this.setData({ biometricsEnabled: enabled });
   },
 
-  onAutoLockChange(e: any) {
+  onAutoLockChange(e) {
     const idx = Number(e.detail.value) || 0;
     const opt = AUTO_LOCK_OPTIONS[idx];
     if (!opt) return;
@@ -70,7 +82,7 @@ Page({
     });
   },
 
-  onClipboardChange(e: any) {
+  onClipboardChange(e) {
     const idx = Number(e.detail.value) || 0;
     const opt = CLIPBOARD_CLEAR_OPTIONS[idx];
     if (!opt) return;
@@ -80,10 +92,6 @@ Page({
       clipboardTitle: opt.title,
     });
   },
-
-  // ==========================================================================
-  // Modals
-  // ==========================================================================
 
   onOpenChangePwd() {
     this.setData({
@@ -103,6 +111,25 @@ Page({
     });
   },
 
+  onOpenMonitor() {
+    const snap = monitor.getSnapshot();
+    this.setData({
+      modalType: 'monitor',
+      monitorLogs: snap.logs.slice(0, 30),
+      monitorErrorCount: snap.errorCount,
+      monitorLogCount: snap.logs.length,
+    });
+  },
+
+  onCopyMonitorLogs() {
+    wx.setClipboardData({
+      data: monitor.formatReportText(),
+      success: () => {
+        wx.showToast({ title: '诊断日志已复制', icon: 'none' });
+      },
+    });
+  },
+
   onStartImport() {
     wx.chooseMessageFile({
       count: 1,
@@ -112,7 +139,7 @@ Page({
         if (!file) return;
         try {
           const fs = wx.getFileSystemManager();
-          const content = fs.readFileSync(file.path, 'utf8') as string;
+          const content = fs.readFileSync(file.path, 'utf8');
           this.setData({
             modalType: 'import',
             pendingImportText: content,
@@ -120,12 +147,15 @@ Page({
             backupPwd: '',
             modalError: '',
           });
-        } catch (_) {
+        } catch (err) {
+          monitor.error('Backup', 'readFileSync failed', err);
           wx.showToast({ title: '读取文件失败', icon: 'none' });
         }
       },
     });
   },
+
+  noop() {},
 
   onCloseModal() {
     this.setData({
@@ -140,11 +170,11 @@ Page({
     });
   },
 
-  onInputField(e: any) {
-    const field: string = e.currentTarget.dataset.field;
+  onInputField(e) {
+    const field = e.currentTarget.dataset.field;
     if (!field) return;
     this.setData({
-      [field]: e.detail.value || '',
+      [field]: (e.detail && e.detail.value) || '',
       modalError: '',
     });
   },
@@ -200,17 +230,19 @@ Page({
           success: () => {
             wx.showToast({ title: '备份已发送', icon: 'success' });
           },
-          fail: () => {
+          fail: (err) => {
+            monitor.warn('Backup', 'shareFileMessage failed', err);
             wx.showModal({
               title: '备份文件已生成',
-              content: `文件名：${filename}。若当前模拟器不支持转发文件，请在真机体验版中使用「导出加密备份」直接发送到文件传输助手。`,
+              content: `文件名：${filename}。请在真机预览/体验版中使用导出转发给文件传输助手。`,
               showCancel: false,
             });
           },
         });
-      } catch (err: any) {
+      } catch (err) {
         wx.hideLoading();
-        this.setData({ modalError: err?.message || '导出失败' });
+        monitor.error('Backup', 'export failed', err);
+        this.setData({ modalError: (err && err.message) || '导出失败' });
       }
     }, 40);
   },
@@ -234,9 +266,10 @@ Page({
           content: `新增 ${added} 条记录，更新 ${updated} 条记录。`,
           showCancel: false,
         });
-      } catch (err: any) {
+      } catch (err) {
         wx.hideLoading();
-        this.setData({ modalError: err?.message || '密码错误或文件损坏' });
+        monitor.error('Backup', 'import failed', err);
+        this.setData({ modalError: (err && err.message) || '密码错误或文件损坏' });
       }
     }, 40);
   },

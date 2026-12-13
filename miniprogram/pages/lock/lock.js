@@ -1,4 +1,5 @@
-import { vaultStore } from '../../services/vault-store';
+const monitor = require('../../services/monitor');
+const { vaultStore } = require('../../services/vault-store');
 
 Page({
   data: {
@@ -12,9 +13,39 @@ Page({
     offersBiometrics: false,
     biometricLabel: '生物识别',
     canSubmit: false,
+
+    // Monitor overlay
+    monitorOpen: false,
+    monitorErrorCount: 0,
+    monitorLogs: [],
+    monitorEnvText: '',
+  },
+
+  unsubscribeMonitor: null,
+
+  onLoad() {
+    monitor.log('LockPage', 'onLoad');
+    const env = monitor.getEnvSummary();
+    this.setData({
+      monitorEnvText: `${env.model} · 微信 ${env.wechatVersion} · 基础库 ${env.sdkVersion}`,
+    });
+    this.unsubscribeMonitor = monitor.subscribe((snap) => {
+      this.setData({
+        monitorErrorCount: snap.errorCount,
+        monitorLogs: snap.logs.slice(0, 30),
+      });
+    });
+  },
+
+  onUnload() {
+    if (this.unsubscribeMonitor) {
+      this.unsubscribeMonitor();
+      this.unsubscribeMonitor = null;
+    }
   },
 
   async onShow() {
+    monitor.log('LockPage', 'onShow');
     if (vaultStore.isUnlocked) {
       wx.reLaunch({ url: '/pages/vault/vault' });
       return;
@@ -41,8 +72,8 @@ Page({
     }
   },
 
-  onPasswordInput(e: any) {
-    const password: string = e.detail.value || '';
+  onPasswordInput(e) {
+    const password = (e.detail && e.detail.value) || '';
     this.setData({
       password,
       errorMessage: '',
@@ -50,8 +81,8 @@ Page({
     });
   },
 
-  onConfirmInput(e: any) {
-    const confirmPassword: string = e.detail.value || '';
+  onConfirmInput(e) {
+    const confirmPassword = (e.detail && e.detail.value) || '';
     this.setData({
       confirmPassword,
       errorMessage: '',
@@ -63,7 +94,7 @@ Page({
     this.setData({ showPassword: !this.data.showPassword });
   },
 
-  triggerShake(message: string) {
+  triggerShake(message) {
     wx.vibrateShort({ type: 'medium' });
     this.setData({ errorMessage: message, shaking: true });
     setTimeout(() => {
@@ -94,7 +125,6 @@ Page({
     this.setData({ busy: true, errorMessage: '' });
     wx.showLoading({ title: '正在加密初始化…', mask: true });
 
-    // Defer 40ms so loading UI paints before synchronous PBKDF2 derivation
     setTimeout(async () => {
       const res = await vaultStore.setupMasterPassword(password);
       wx.hideLoading();
@@ -137,4 +167,24 @@ Page({
       this.setData({ errorMessage: res.error });
     }
   },
+
+  // Monitor actions
+  onToggleMonitor() {
+    this.setData({ monitorOpen: !this.data.monitorOpen });
+  },
+
+  onCopyMonitorLogs() {
+    wx.setClipboardData({
+      data: monitor.formatReportText(),
+      success: () => {
+        wx.showToast({ title: '诊断日志已复制', icon: 'none' });
+      },
+    });
+  },
+
+  onClearMonitorLogs() {
+    monitor.clear();
+  },
+
+  noop() {},
 });

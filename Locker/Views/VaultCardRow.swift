@@ -120,39 +120,39 @@ private struct PlatformMark: View {
 
     @ViewBuilder
     private var mark: some View {
-        let name = item.title.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let platform = name.split(whereSeparator: { $0.isWhitespace || $0 == "/" || $0 == "-" }).first
-        switch platform {
-        case "gmail", "google":
+        switch item.resolvedBadge {
+        case .google:
             Text("G")
                 .font(.system(size: 29, weight: .heavy))
                 .foregroundStyle(AngularGradient(
                     colors: [.blue, .blue, .green, .green, .yellow, .yellow, .red, .red, .blue],
                     center: .center, startAngle: .degrees(-35), endAngle: .degrees(325)
                 ))
-        case "icloud", "apple":
+        case .apple:
             Image(systemName: "cloud.fill")
                 .font(.system(size: 23))
                 .foregroundStyle(.blue.gradient)
-        case "notion":
+        case .notion:
             Text("N")
                 .font(.system(size: 21, weight: .black, design: .serif))
                 .foregroundStyle(.black)
                 .frame(width: 23, height: 25)
                 .overlay(RoundedRectangle(cornerRadius: 3).stroke(.black, lineWidth: 2))
                 .rotationEffect(.degrees(-5))
-        case "支付宝", "alipay":
-            Color.blue.overlay {
-                Text("支").font(.system(size: 26, weight: .semibold)).foregroundStyle(.white)
-            }
-        case "netflix":
+        case .alipay:
+            solidBadge("支", bg: Color(red: 0.09, green: 0.47, blue: 1.0), size: 24)
+        case .wechat:
+            solidBadge("微", bg: Color(red: 0.03, green: 0.76, blue: 0.38), size: 22)
+        case .github:
+            solidBadge("GH", bg: Color(red: 0.11, green: 0.12, blue: 0.14), size: 17, weight: .heavy)
+        case .netflix:
             Color.black.overlay {
                 Text("N")
                     .font(.system(size: 30, weight: .black))
                     .scaleEffect(x: 0.76, y: 1)
                     .foregroundStyle(.red)
             }
-        case "figma":
+        case .figma:
             Color(white: 0.12).overlay {
                 Grid(horizontalSpacing: 0, verticalSpacing: 0) {
                     GridRow {
@@ -170,7 +170,47 @@ private struct PlatformMark: View {
                 }
                 .frame(width: 18, height: 27)
             }
-        default:
+        case .outlook:
+            solidBadge("O", bg: Color(red: 0.00, green: 0.47, blue: 0.83), size: 22, weight: .bold)
+        case .qqmail:
+            solidBadge("QQ", bg: Color(red: 0.12, green: 0.44, blue: 1.0), size: 16, weight: .heavy)
+        case .foxmail:
+            solidBadge("F", bg: Color(red: 1.0, green: 0.48, blue: 0.10), size: 22, weight: .heavy)
+        case .netease:
+            solidBadge("易", bg: Color(red: 0.85, green: 0.15, blue: 0.11), size: 22, weight: .bold)
+        case .proton:
+            solidBadge("P", bg: Color(red: 0.43, green: 0.29, blue: 1.0), size: 22, weight: .heavy)
+        case .yahoo:
+            solidBadge("Y!", bg: Color(red: 0.38, green: 0.00, blue: 0.82), size: 19, weight: .heavy)
+        case .sina:
+            solidBadge("浪", bg: Color(red: 0.90, green: 0.09, blue: 0.18), size: 22, weight: .bold)
+        case .aliyun:
+            solidBadge("云", bg: Color(red: 1.0, green: 0.42, blue: 0.0), size: 22, weight: .bold)
+        case .mail139:
+            solidBadge("139", bg: Color(red: 0.0, green: 0.52, blue: 0.82), size: 14, weight: .bold)
+        case .mail189:
+            solidBadge("189", bg: Color(red: 0.0, green: 0.40, blue: 0.70), size: 14, weight: .bold)
+        case .sohu:
+            solidBadge("狐", bg: Color(red: 1.0, green: 0.80, blue: 0.0), fg: Color(white: 0.10), size: 22, weight: .bold)
+        case .feishu:
+            solidBadge("飞", bg: Color(red: 0.0, green: 0.84, blue: 0.73), fg: Color(red: 0.04, green: 0.14, blue: 0.19), size: 22, weight: .bold)
+        case .dingtalk:
+            solidBadge("钉", bg: Color(red: 0.0, green: 0.50, blue: 1.0), size: 22, weight: .bold)
+        case .fastmail:
+            solidBadge("FM", bg: Color(red: 0.17, green: 0.35, blue: 0.76), size: 16, weight: .heavy)
+        case .zoho:
+            solidBadge("Z", bg: Color(red: 0.89, green: 0.15, blue: 0.15), size: 22, weight: .heavy)
+        case .openai:
+            solidBadge("AI", bg: Color(red: 0.06, green: 0.64, blue: 0.50), size: 17, weight: .bold)
+        case .claude:
+            solidBadge("C", bg: Color(red: 0.85, green: 0.47, blue: 0.34), size: 22, weight: .heavy)
+        case .x:
+            solidBadge("𝕏", bg: Color(red: 0.06, green: 0.08, blue: 0.10), size: 22, weight: .bold)
+        case .bilibili:
+            solidBadge("B", bg: Color(red: 0.98, green: 0.45, blue: 0.60), size: 22, weight: .heavy)
+        case .xiaohongshu:
+            solidBadge("红", bg: Color(red: 1.0, green: 0.14, blue: 0.26), size: 21, weight: .bold)
+        case .fallback:
             LockerTokens.surfaceElevated.overlay {
                 Text(item.initials)
                     .font(.headline)
@@ -178,6 +218,20 @@ private struct PlatformMark: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
             }
+        }
+    }
+
+    private func solidBadge(
+        _ text: String,
+        bg: Color,
+        fg: Color = .white,
+        size: CGFloat,
+        weight: Font.Weight = .semibold
+    ) -> some View {
+        bg.overlay {
+            Text(text)
+                .font(.system(size: size, weight: weight))
+                .foregroundStyle(fg)
         }
     }
 }

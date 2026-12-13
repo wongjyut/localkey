@@ -73,5 +73,34 @@
     <view class="footnote">
       <text>AES-256-GCM 本地加密 · 支持与 iOS 版 .locker 备份互通</text>
     </view>
+
+    <!-- Runtime Monitor Pill -->
+    <view class="monitor-pill {{monitorErrorCount > 0 ? 'has-error' : ''}}" bindtap="onToggleMonitor">
+      <view class="monitor-dot"></view>
+      <text class="monitor-pill-text">{{monitorErrorCount > 0 ? ('检测到 ' + monitorErrorCount + ' 条异常 · 点此查看') : '运行监控 · 正常'}}</text>
+    </view>
+  </view>
+
+  <!-- Monitor Drawer -->
+  <view wx:if="{{monitorOpen}}" class="monitor-mask" catchtap="onToggleMonitor">
+    <view class="monitor-sheet" catchtap="noop">
+      <view class="monitor-head">
+        <text class="monitor-title">运行监控与诊断</text>
+        <view class="monitor-head-actions">
+          <text class="monitor-action" bindtap="onCopyMonitorLogs">复制报告</text>
+          <text class="monitor-action muted" bindtap="onClearMonitorLogs">清空</text>
+          <text class="monitor-action muted" bindtap="onToggleMonitor">关闭</text>
+        </view>
+      </view>
+      <text class="monitor-env">{{monitorEnvText}}</text>
+      <scroll-view class="monitor-scroll" scroll-y>
+        <view wx:if="{{monitorLogs.length === 0}}" class="monitor-empty">暂无日志</view>
+        <view wx:for="{{monitorLogs}}" wx:key="id" class="monitor-item level-{{item.level}}">
+          <text class="monitor-meta">[{{item.time}}] [{{item.tag}}]</text>
+          <text class="monitor-msg">{{item.message}}</text>
+          <text wx:if="{{item.detail}}" class="monitor-detail">{{item.detail}}</text>
+        </view>
+      </scroll-view>
+    </view>
   </view>
 </view>

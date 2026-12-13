@@ -1,18 +1,18 @@
 /**
- * Zero-dependency pure TypeScript cryptography module.
+ * Zero-dependency pure JavaScript cryptography module.
  * Byte-for-byte compatible with Locker iOS (CryptoKit AES-256-GCM + CommonCrypto PBKDF2-HMAC-SHA256).
  */
 
-export const PBKDF2_ITERATIONS = 120_000;
+const PBKDF2_ITERATIONS = 120000;
 const AES_GCM_NONCE_LEN = 12;
 const AES_GCM_TAG_LEN = 16;
 
 // ============================================================================
-// UTF-8 & Base64 helpers (no browser/node globals required)
+// UTF-8 & Base64 helpers
 // ============================================================================
 
-export function utf8ToBytes(str: string): Uint8Array {
-  const bytes: number[] = [];
+function utf8ToBytes(str) {
+  const bytes = [];
   for (let i = 0; i < str.length; i++) {
     let code = str.charCodeAt(i);
     if (code >= 0xd800 && code <= 0xdbff && i + 1 < str.length) {
@@ -40,8 +40,8 @@ export function utf8ToBytes(str: string): Uint8Array {
   return new Uint8Array(bytes);
 }
 
-export function bytesToUtf8(bytes: Uint8Array): string {
-  const chars: string[] = [];
+function bytesToUtf8(bytes) {
+  const chars = [];
   let i = 0;
   while (i < bytes.length) {
     const b0 = bytes[i++];
@@ -71,7 +71,7 @@ for (let i = 0; i < B64_CHARS.length; i++) {
   B64_LOOKUP[B64_CHARS.charCodeAt(i)] = i;
 }
 
-export function bytesToBase64(bytes: Uint8Array): string {
+function bytesToBase64(bytes) {
   let out = '';
   for (let i = 0; i < bytes.length; i += 3) {
     const b0 = bytes[i];
@@ -88,8 +88,8 @@ export function bytesToBase64(bytes: Uint8Array): string {
   return out;
 }
 
-export function base64ToBytes(b64: string): Uint8Array {
-  const clean = b64.replace(/[\r\n\s]/g, '');
+function base64ToBytes(b64) {
+  const clean = String(b64).replace(/[\r\n\s]/g, '');
   if (clean.length % 4 !== 0) {
     throw new Error('无效的 Base64 数据');
   }
@@ -117,7 +117,7 @@ export function base64ToBytes(b64: string): Uint8Array {
   return out;
 }
 
-export function equalBytes(a: Uint8Array, b: Uint8Array): boolean {
+function equalBytes(a, b) {
   if (a.length !== b.length) return false;
   let diff = 0;
   for (let i = 0; i < a.length; i++) {
@@ -130,7 +130,7 @@ export function equalBytes(a: Uint8Array, b: Uint8Array): boolean {
 // Cryptographically Secure Random Bytes
 // ============================================================================
 
-export function randomBytes(length: number): Promise<Uint8Array> {
+function randomBytes(length) {
   return new Promise((resolve) => {
     if (typeof wx !== 'undefined' && typeof wx.getRandomValues === 'function') {
       wx.getRandomValues({
@@ -144,14 +144,13 @@ export function randomBytes(length: number): Promise<Uint8Array> {
   });
 }
 
-function fallbackRandomBytes(length: number): Uint8Array {
+function fallbackRandomBytes(length) {
   const buf = new Uint8Array(length);
-  const g: any = typeof globalThis !== 'undefined' ? globalThis : {};
+  const g = typeof globalThis !== 'undefined' ? globalThis : {};
   if (g.crypto && typeof g.crypto.getRandomValues === 'function') {
     g.crypto.getRandomValues(buf);
     return buf;
   }
-  // Last-resort entropy mix (only on very old runtimes without getRandomValues)
   const seed = utf8ToBytes(`${Date.now()}-${Math.random()}-${Math.random()}`);
   let block = sha256(seed);
   let offset = 0;
@@ -164,11 +163,11 @@ function fallbackRandomBytes(length: number): Uint8Array {
   return buf;
 }
 
-export async function generateUUID(): Promise<string> {
+async function generateUUID() {
   const b = await randomBytes(16);
   b[6] = (b[6] & 0x0f) | 0x40;
   b[8] = (b[8] & 0x3f) | 0x80;
-  const hex: string[] = [];
+  const hex = [];
   for (let i = 0; i < 16; i++) {
     hex.push(b[i].toString(16).padStart(2, '0'));
   }
@@ -176,7 +175,7 @@ export async function generateUUID(): Promise<string> {
 }
 
 // ============================================================================
-// SHA-256 (FIPS 180-4) + Fast Precomputed-State HMAC / PBKDF2-SHA256
+// SHA-256 (FIPS 180-4) + Fast Precomputed-State PBKDF2-HMAC-SHA256
 // ============================================================================
 
 const SHA256_K = new Uint32Array([
@@ -197,7 +196,7 @@ const SHA256_INIT = new Uint32Array([
 
 const SHA256_W = new Uint32Array(64);
 
-function sha256Compress(state: Uint32Array, block: Uint8Array, offset: number): void {
+function sha256Compress(state, block, offset) {
   const W = SHA256_W;
   for (let i = 0; i < 16; i++) {
     const j = offset + i * 4;
@@ -246,7 +245,7 @@ function sha256Compress(state: Uint32Array, block: Uint8Array, offset: number): 
   state[7] = (state[7] + h) >>> 0;
 }
 
-export function sha256(data: Uint8Array): Uint8Array {
+function sha256(data) {
   const state = new Uint32Array(SHA256_INIT);
   const fullBlocks = Math.floor(data.length / 64) * 64;
   for (let off = 0; off < fullBlocks; off += 64) {
@@ -284,7 +283,8 @@ export function sha256(data: Uint8Array): Uint8Array {
   return out;
 }
 
-export function deriveKey(password: string, salt: Uint8Array, iterations: number = PBKDF2_ITERATIONS): Uint8Array {
+function deriveKey(password, salt, iterations) {
+  const iters = typeof iterations === 'number' ? iterations : PBKDF2_ITERATIONS;
   const pwdBytes = utf8ToBytes(password);
   const keyBlock = new Uint8Array(64);
   if (pwdBytes.length > 64) {
@@ -293,7 +293,6 @@ export function deriveKey(password: string, salt: Uint8Array, iterations: number
     keyBlock.set(pwdBytes, 0);
   }
 
-  // Precompute SHA-256 states after absorbing ipad and opad
   const ipad = new Uint8Array(64);
   const opad = new Uint8Array(64);
   for (let i = 0; i < 64; i++) {
@@ -306,8 +305,6 @@ export function deriveKey(password: string, salt: Uint8Array, iterations: number
   const opadState = new Uint32Array(SHA256_INIT);
   sha256Compress(opadState, opad, 0);
 
-  // Reusable 64-byte padded blocks for 32-byte messages (inner/outer rounds)
-  // Total message length = 64 (pad) + 32 (digest) = 96 bytes = 768 bits = 0x300
   const msgBlock = new Uint8Array(64);
   msgBlock[32] = 0x80;
   msgBlock[62] = 0x03;
@@ -315,7 +312,6 @@ export function deriveKey(password: string, salt: Uint8Array, iterations: number
 
   const state = new Uint32Array(8);
 
-  // U1 = HMAC(password, salt || INT_32_BE(1))
   const saltBlockLen = salt.length + 4;
   const u1Data = new Uint8Array(saltBlockLen);
   u1Data.set(salt, 0);
@@ -324,7 +320,6 @@ export function deriveKey(password: string, salt: Uint8Array, iterations: number
   u1Data[salt.length + 2] = 0;
   u1Data[salt.length + 3] = 1;
 
-  // Inner hash of U1
   state.set(ipadState);
   const full = Math.floor(saltBlockLen / 64) * 64;
   for (let off = 0; off < full; off += 64) {
@@ -350,7 +345,6 @@ export function deriveKey(password: string, salt: Uint8Array, iterations: number
     sha256Compress(state, tail, off);
   }
 
-  // Outer hash of U1
   for (let i = 0; i < 8; i++) {
     msgBlock[i * 4] = (state[i] >>> 24) & 0xff;
     msgBlock[i * 4 + 1] = (state[i] >>> 16) & 0xff;
@@ -362,8 +356,7 @@ export function deriveKey(password: string, salt: Uint8Array, iterations: number
 
   const acc = new Uint32Array(state);
 
-  // Iterations 2..iterations (zero allocations in hot loop)
-  for (let iter = 1; iter < iterations; iter++) {
+  for (let iter = 1; iter < iters; iter++) {
     for (let i = 0; i < 8; i++) {
       msgBlock[i * 4] = (state[i] >>> 24) & 0xff;
       msgBlock[i * 4 + 1] = (state[i] >>> 16) & 0xff;
@@ -402,7 +395,7 @@ export function deriveKey(password: string, salt: Uint8Array, iterations: number
   return out;
 }
 
-export function keyVerifier(key: Uint8Array): Uint8Array {
+function keyVerifier(key) {
   return sha256(key);
 }
 
@@ -431,15 +424,15 @@ const SBOX = new Uint8Array([
 
 const RCON = new Uint8Array([0x00, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40]);
 
-function xtime(x: number): number {
+function xtime(x) {
   return ((x << 1) ^ ((x & 0x80) ? 0x1b : 0)) & 0xff;
 }
 
-function aes256ExpandKey(key: Uint8Array): Uint8Array {
+function aes256ExpandKey(key) {
   if (key.length !== 32) {
     throw new Error('AES-256 需要 32 字节密钥');
   }
-  const rk = new Uint8Array(240); // 15 * 16
+  const rk = new Uint8Array(240);
   rk.set(key, 0);
   let rconIdx = 1;
 
@@ -470,12 +463,11 @@ function aes256ExpandKey(key: Uint8Array): Uint8Array {
   return rk;
 }
 
-function aes256EncryptBlock(input: Uint8Array, rk: Uint8Array, out: Uint8Array): void {
+function aes256EncryptBlock(input, rk, out) {
   const s = new Uint8Array(16);
   for (let i = 0; i < 16; i++) s[i] = input[i] ^ rk[i];
 
   for (let round = 1; round <= 14; round++) {
-    // SubBytes + ShiftRows
     const b0 = SBOX[s[0]];
     const b1 = SBOX[s[5]];
     const b2 = SBOX[s[10]];
@@ -498,7 +490,6 @@ function aes256EncryptBlock(input: Uint8Array, rk: Uint8Array, out: Uint8Array):
 
     const rOff = round * 16;
     if (round < 14) {
-      // MixColumns + AddRoundKey
       const cols = [
         [b0, b1, b2, b3],
         [b4, b5, b6, b7],
@@ -506,7 +497,10 @@ function aes256EncryptBlock(input: Uint8Array, rk: Uint8Array, out: Uint8Array):
         [b12, b13, b14, b15],
       ];
       for (let c = 0; c < 4; c++) {
-        const [a0, a1, a2, a3] = cols[c];
+        const a0 = cols[c][0];
+        const a1 = cols[c][1];
+        const a2 = cols[c][2];
+        const a3 = cols[c][3];
         const t = a0 ^ a1 ^ a2 ^ a3;
         const base = c * 4;
         s[base] = a0 ^ t ^ xtime(a0 ^ a1) ^ rk[rOff + base];
@@ -515,7 +509,6 @@ function aes256EncryptBlock(input: Uint8Array, rk: Uint8Array, out: Uint8Array):
         s[base + 3] = a3 ^ t ^ xtime(a3 ^ a0) ^ rk[rOff + base + 3];
       }
     } else {
-      // Final round (no MixColumns)
       const finalBytes = [b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15];
       for (let i = 0; i < 16; i++) {
         out[i] = finalBytes[i] ^ rk[rOff + i];
@@ -524,7 +517,7 @@ function aes256EncryptBlock(input: Uint8Array, rk: Uint8Array, out: Uint8Array):
   }
 }
 
-function gfMul128(X: Uint8Array, Y: Uint8Array): Uint8Array {
+function gfMul128(X, Y) {
   const Z = new Uint8Array(16);
   const V = new Uint8Array(Y);
 
@@ -543,7 +536,7 @@ function gfMul128(X: Uint8Array, Y: Uint8Array): Uint8Array {
   return Z;
 }
 
-function ghash(H: Uint8Array, ciphertext: Uint8Array): Uint8Array {
+function ghash(H, ciphertext) {
   let Y = new Uint8Array(16);
   const block = new Uint8Array(16);
 
@@ -557,7 +550,6 @@ function ghash(H: Uint8Array, ciphertext: Uint8Array): Uint8Array {
     Y = gfMul128(Y, H);
   }
 
-  // Length block: len(AAD)=0 (64-bit), len(C) in bits (64-bit big-endian)
   block.fill(0);
   const bitLenHi = Math.floor((ciphertext.length * 8) / 0x100000000);
   const bitLenLo = (ciphertext.length * 8) >>> 0;
@@ -574,14 +566,14 @@ function ghash(H: Uint8Array, ciphertext: Uint8Array): Uint8Array {
   return gfMul128(Y, H);
 }
 
-function inc32(counter: Uint8Array): void {
+function inc32(counter) {
   for (let i = 15; i >= 12; i--) {
     counter[i] = (counter[i] + 1) & 0xff;
     if (counter[i] !== 0) break;
   }
 }
 
-export async function encryptAesGcm(plaintext: Uint8Array, key: Uint8Array, fixedNonce?: Uint8Array): Promise<Uint8Array> {
+async function encryptAesGcm(plaintext, key, fixedNonce) {
   const rk = aes256ExpandKey(key);
   const nonce = fixedNonce ? new Uint8Array(fixedNonce) : await randomBytes(AES_GCM_NONCE_LEN);
   if (nonce.length !== AES_GCM_NONCE_LEN) {
@@ -616,7 +608,6 @@ export async function encryptAesGcm(plaintext: Uint8Array, key: Uint8Array, fixe
     tag[i] = s[i] ^ tagMask[i];
   }
 
-  // Combined format matching Swift CryptoKit: nonce (12) || ciphertext || tag (16)
   const combined = new Uint8Array(AES_GCM_NONCE_LEN + ciphertext.length + AES_GCM_TAG_LEN);
   combined.set(nonce, 0);
   combined.set(ciphertext, AES_GCM_NONCE_LEN);
@@ -624,7 +615,7 @@ export async function encryptAesGcm(plaintext: Uint8Array, key: Uint8Array, fixe
   return combined;
 }
 
-export function decryptAesGcm(combined: Uint8Array, key: Uint8Array): Uint8Array {
+function decryptAesGcm(combined, key) {
   if (combined.length < AES_GCM_NONCE_LEN + AES_GCM_TAG_LEN) {
     throw new Error('密文数据不完整');
   }
@@ -640,7 +631,6 @@ export function decryptAesGcm(combined: Uint8Array, key: Uint8Array): Uint8Array
   j0.set(nonce, 0);
   j0[15] = 1;
 
-  // Verify authentication tag BEFORE decrypting
   const s = ghash(H, ciphertext);
   const tagMask = new Uint8Array(16);
   aes256EncryptBlock(j0, rk, tagMask);
@@ -668,3 +658,19 @@ export function decryptAesGcm(combined: Uint8Array, key: Uint8Array): Uint8Array
 
   return plaintext;
 }
+
+module.exports = {
+  PBKDF2_ITERATIONS,
+  utf8ToBytes,
+  bytesToUtf8,
+  bytesToBase64,
+  base64ToBytes,
+  equalBytes,
+  randomBytes,
+  generateUUID,
+  sha256,
+  deriveKey,
+  keyVerifier,
+  encryptAesGcm,
+  decryptAesGcm,
+};

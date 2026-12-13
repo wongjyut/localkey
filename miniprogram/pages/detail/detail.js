@@ -1,14 +1,14 @@
-import { VAULT_CATEGORIES, VaultCategory, VaultItem } from '../../models/vault';
-import { clipboardService } from '../../services/clipboard';
-import { evaluatePasswordStrength, generatePassword } from '../../services/password-generator';
-import { vaultStore } from '../../services/vault-store';
+const { VAULT_CATEGORIES } = require('../../models/vault');
+const { clipboardService } = require('../../services/clipboard');
+const { evaluatePasswordStrength, generatePassword } = require('../../services/password-generator');
+const { vaultStore } = require('../../services/vault-store');
 
 Page({
   data: {
     isEditing: false,
     editingId: '',
     title: '',
-    category: '邮箱' as VaultCategory,
+    category: '邮箱',
     categories: VAULT_CATEGORIES,
     username: '',
     password: '',
@@ -31,15 +31,16 @@ Page({
     canSave: false,
   },
 
-  existingItem: null as VaultItem | null,
+  existingItem: null,
 
-  onLoad(query: Record<string, string | undefined>) {
+  onLoad(query) {
     if (!vaultStore.isUnlocked) {
       wx.reLaunch({ url: '/pages/lock/lock' });
       return;
     }
 
-    const id = query.id ? decodeURIComponent(query.id) : '';
+    const q = query || {};
+    const id = q.id ? decodeURIComponent(q.id) : '';
     if (id) {
       const item = vaultStore.getItemById(id);
       if (item) {
@@ -66,23 +67,23 @@ Page({
       }
     }
 
-    const initialCat = query.category ? (decodeURIComponent(query.category) as VaultCategory) : '邮箱';
+    const initialCat = q.category ? decodeURIComponent(q.category) : '邮箱';
     const validCat = VAULT_CATEGORIES.some((c) => c.value === initialCat) ? initialCat : '邮箱';
     wx.setNavigationBarTitle({ title: '添加记录' });
     this.setData({ category: validCat });
   },
 
-  onTitleInput(e: any) {
-    const title: string = e.detail.value || '';
+  onTitleInput(e) {
+    const title = (e.detail && e.detail.value) || '';
     this.setData({ title, canSave: title.trim().length > 0 });
   },
 
-  onUsernameInput(e: any) {
-    this.setData({ username: e.detail.value || '' });
+  onUsernameInput(e) {
+    this.setData({ username: (e.detail && e.detail.value) || '' });
   },
 
-  onPasswordInput(e: any) {
-    const password: string = e.detail.value || '';
+  onPasswordInput(e) {
+    const password = (e.detail && e.detail.value) || '';
     const strength = evaluatePasswordStrength(password);
     this.setData({
       password,
@@ -92,16 +93,16 @@ Page({
     });
   },
 
-  onSecondaryInput(e: any) {
-    this.setData({ secondaryContact: e.detail.value || '' });
+  onSecondaryInput(e) {
+    this.setData({ secondaryContact: (e.detail && e.detail.value) || '' });
   },
 
-  onUrlInput(e: any) {
-    this.setData({ url: e.detail.value || '' });
+  onUrlInput(e) {
+    this.setData({ url: (e.detail && e.detail.value) || '' });
   },
 
-  onNotesInput(e: any) {
-    this.setData({ notes: e.detail.value || '' });
+  onNotesInput(e) {
+    this.setData({ notes: (e.detail && e.detail.value) || '' });
   },
 
   onToggleReveal() {
@@ -128,19 +129,19 @@ Page({
     this.setData({ showGenerator: !this.data.showGenerator });
   },
 
-  onGenLengthChange(e: any) {
+  onGenLengthChange(e) {
     this.setData({ genLength: Number(e.detail.value) || 16 });
   },
 
-  onGenUpperChange(e: any) {
+  onGenUpperChange(e) {
     this.setData({ genUppercase: Boolean(e.detail.value) });
   },
 
-  onGenDigitsChange(e: any) {
+  onGenDigitsChange(e) {
     this.setData({ genDigits: Boolean(e.detail.value) });
   },
 
-  onGenSymbolsChange(e: any) {
+  onGenSymbolsChange(e) {
     this.setData({ genSymbols: Boolean(e.detail.value) });
   },
 
@@ -162,14 +163,14 @@ Page({
     });
   },
 
-  onSelectCategory(e: any) {
-    const category = e.currentTarget.dataset.category as VaultCategory;
+  onSelectCategory(e) {
+    const category = e.currentTarget.dataset.category;
     if (category) {
       this.setData({ category });
     }
   },
 
-  onPinChange(e: any) {
+  onPinChange(e) {
     this.setData({ isPinned: Boolean(e.detail.value) });
   },
 
@@ -181,8 +182,7 @@ Page({
     }
 
     if (this.data.isEditing && this.existingItem) {
-      await vaultStore.updateItem({
-        ...this.existingItem,
+      await vaultStore.updateItem(Object.assign({}, this.existingItem, {
         title: trimmedTitle,
         category: this.data.category,
         username: this.data.username.trim(),
@@ -191,7 +191,7 @@ Page({
         url: this.data.url.trim(),
         notes: this.data.notes.trim(),
         isPinned: this.data.isPinned,
-      });
+      }));
     } else {
       await vaultStore.addItem({
         title: trimmedTitle,
