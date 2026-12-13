@@ -222,7 +222,7 @@ function renderLockScreen() {
     <div class="lock-screen">
       <div class="lock-inner">
         <div class="lock-emblem">${ICONS.lock}</div>
-        <h1 class="lock-title">${isSetup ? '创建 Locker 密码库' : '解锁 Locker'}</h1>
+        <h1 class="lock-title">${isSetup ? '创建 LocalKey 密码库' : '解锁 LocalKey'}</h1>
         <p class="lock-subtitle">
           ${isSetup
             ? '记录仅在本机加密保存，与 iOS / 小程序完全互通。请设置至少 4 位主密码并牢记。'
@@ -460,7 +460,7 @@ function renderVaultListContent() {
         ? '没有匹配的记录'
         : `「${state.selectedCategory}」暂无记录`;
     const desc = totalCount === 0
-      ? '记录在本地 AES-256-GCM 加密保存，与 Locker iOS / 小程序无缝互通。'
+      ? '记录在本地 AES-256-GCM 加密保存，与 LocalKey iOS / 小程序无缝互通。'
       : state.searchText
         ? '试试其他关键词或按 Esc 清除搜索。'
         : '点击右上角 + 或下方按钮添加记录。';
@@ -477,7 +477,7 @@ function renderVaultListContent() {
             </button>
             ${isCompletelyEmpty ? `
               <button type="button" class="btn-neutral" data-import-backup>
-                <span>导入 .locker</span>
+                <span>导入备份</span>
               </button>
             ` : ''}
           </div>
@@ -618,7 +618,7 @@ function renderVaultView() {
       <footer class="cmd-footer">
         <span class="cmd-footer-left">
           ${ICONS.shield}
-          <span>Locker</span>
+          <span>LocalKey</span>
         </span>
         <span class="cmd-footer-hints">
           <span class="cmd-hint-item"><kbd class="kbd">↵</kbd> 填充 / 打开</span>
@@ -1062,7 +1062,7 @@ function renderSettingsView() {
           <div class="form-label">数据备份与多端互通</div>
           <div class="hairline-card">
             <button type="button" class="action-row" id="s-export">
-              <span class="action-row-left">${ICONS.upload}<span>导出加密备份 (.locker)</span></span>
+              <span class="action-row-left">${ICONS.upload}<span>导出加密备份 (.localkey)</span></span>
               <span class="chevron">›</span>
             </button>
             <button type="button" class="action-row" id="s-import">
@@ -1071,7 +1071,7 @@ function renderSettingsView() {
             </button>
           </div>
           <div class="form-note">
-            采用与 Locker iOS / 微信小程序完全一致的加密格式（PBKDF2-HMAC-SHA256 120,000 次 + AES-256-GCM），可直接互导 .locker 备份文件。
+            采用与 LocalKey iOS / 微信小程序完全一致的加密格式（PBKDF2-HMAC-SHA256 120,000 次 + AES-256-GCM），可直接互导 .localkey / .locker 备份文件。
           </div>
         </div>
       </div>
@@ -1128,7 +1128,7 @@ function renderSettingsView() {
   document.getElementById('s-export').addEventListener('click', () => {
     openModal({
       title: '设置备份加密密码',
-      desc: '导入此 .locker 文件到 iOS、小程序或其他浏览器时需要输入该密码。',
+      desc: '导入此 .localkey 文件到 iOS、小程序或其他浏览器时需要输入该密码。',
       bodyHtml: `<div class="input-box"><input id="m-exp-pwd" class="mono" type="password" placeholder="至少 4 位备份密码" /></div>`,
       confirmText: '导出',
       onConfirm: async (root, setErr) => {

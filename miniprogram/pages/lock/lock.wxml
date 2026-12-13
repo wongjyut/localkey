@@ -4,7 +4,7 @@
       <view class="brand-shield">
         <view class="shield-dot"></view>
       </view>
-      <text class="brand-name">Locker</text>
+      <text class="brand-name">LocalKey</text>
     </view>
 
     <view class="heading-group">
@@ -71,7 +71,7 @@
     </view>
 
     <view class="footnote">
-      <text>AES-256-GCM 本地加密 · 支持与 iOS 版 .locker 备份互通</text>
+      <text>AES-256-GCM 本地加密 · 支持与 iOS / Chrome 版备份互通</text>
     </view>
 
     <!-- Runtime Monitor Pill -->

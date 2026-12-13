@@ -49,7 +49,7 @@
   <view class="group-label">数据备份与迁移（共 {{itemCount}} 条记录）</view>
   <view class="card">
     <view class="setting-row border-bottom" hover-class="row-hover" bindtap="onOpenExport">
-      <text class="row-title accent">导出加密备份 (.locker)</text>
+      <text class="row-title accent">导出加密备份 (.localkey)</text>
       <text class="chevron">›</text>
     </view>
     <view class="setting-row" hover-class="row-hover" bindtap="onStartImport">
@@ -58,7 +58,7 @@
     </view>
   </view>
   <view class="group-footer">
-    <text>清理微信缓存或换手机会清空本地存储。建议每次新增重要记录后导出 .locker 文件发给「文件传输助手」留底，且与 iOS 版 Locker 完全互通。</text>
+    <text>清理微信缓存或换手机会清空本地存储。建议每次新增重要记录后导出 .localkey 文件发给「文件传输助手」留底，且与 iOS / Chrome 版 LocalKey 完全互通（兼容旧版 .locker 备份）。</text>
   </view>
 
   <!-- Section: About -->

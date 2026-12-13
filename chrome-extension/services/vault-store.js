@@ -347,7 +347,7 @@ class VaultStore {
     const pad = (n) => String(n).padStart(2, '0');
     const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
     return {
-      filename: `Locker-Backup-${stamp}.locker`,
+      filename: `LocalKey-Backup-${stamp}.localkey`,
       content: JSON.stringify(envelope),
     };
   }

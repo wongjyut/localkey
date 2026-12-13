@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="chrome-extension/icons/icon-128.png" width="72" height="72" alt="Locker 图标" />
+<img src="chrome-extension/icons/icon-128.png" width="72" height="72" alt="LocalKey 图标" />
 
-# Locker
+# LocalKey
 
 **极简、离线优先的本地加密密码库，覆盖 iOS、微信小程序与 Chrome 扩展三端互通。**
 
@@ -15,7 +15,7 @@
 ## 核心特性
 
 - **100% 离线本地加密** — 无云端服务器、无数据追踪、无账号绑定，所有敏感记录仅在本机加密保存。
-- **三端字节级加密互通** — iOS、微信小程序、Chrome 扩展采用完全一致的加密参数（`PBKDF2-HMAC-SHA256` 120,000 次 + `AES-256-GCM`，12 字节 Nonce + 密文 + 16 字节 Tag），`.locker` 加密备份可在三端无缝互导并智能合并。
+- **三端字节级加密互通** — iOS、微信小程序、Chrome 扩展采用完全一致的加密参数（`PBKDF2-HMAC-SHA256` 120,000 次 + `AES-256-GCM`，12 字节 Nonce + 密文 + 16 字节 Tag），`.localkey` 加密备份（向下兼容旧版 `.locker`）可在三端无缝互导并智能合并。
 - **邮箱后缀与常见产品自动识别图标** — 离线本地识别标题、网址域名及邮箱后缀，自动匹配 28+ 常见国内外邮箱与产品徽标（支持 Gmail、iCloud、Outlook、Proton、QQ 邮箱、网易 163/126、Foxmail、飞书、钉钉、阿里云、新浪、GitHub、Notion、Figma、支付宝、微信等），零网络请求不泄露隐私。
 - **零依赖、免构建** — Chrome 扩展（Manifest V3）与微信小程序均无需 `npm install` 或打包构建，开箱即用。
 
@@ -25,8 +25,8 @@
 
 | 平台 | 目录 | 技术栈 | 核心能力 |
 | --- | --- | --- | --- |
-| **iOS** | [`Locker/`](./Locker) | SwiftUI · CryptoKit · CommonCrypto · Keychain | 面容/触控 ID 解锁、切后台自动锁定、剪贴板倒计时清空、强密码生成器、`.locker` 备份 |
-| **微信小程序** | [`miniprogram/`](./miniprogram) | 原生 JS · 纯 JS AES-256-GCM & PBKDF2 | SOTER 生物识别解锁、零外部依赖、直接通过微信聊天导入/导出 `.locker` 备份 |
+| **iOS** | [`Locker/`](./Locker) | SwiftUI · CryptoKit · CommonCrypto · Keychain | 面容/触控 ID 解锁、切后台自动锁定、剪贴板倒计时清空、强密码生成器、`.localkey` 备份 |
+| **微信小程序** | [`miniprogram/`](./miniprogram) | 原生 JS · 纯 JS AES-256-GCM & PBKDF2 | SOTER 生物识别解锁、零外部依赖、直接通过微信聊天导入/导出 `.localkey` 备份 |
 | **Chrome 扩展** | [`chrome-extension/`](./chrome-extension) | Manifest V3 · Web Crypto API | Raycast/Linear 风格命令面板（`↑↓`、`Enter`、`⌘C`、`⌘1–9`）、弹窗 + 侧边栏双形态、当前网页域名匹配与按需一键填充（仅 `activeTab` 权限） |
 
 ---
@@ -54,9 +54,9 @@
 
 ---
 
-## 三端 `.locker` 备份与合并
+## 三端 `.localkey` 备份与合并
 
-三端共享统一的 `.locker` 加密备份格式：
+三端共享统一的 `.localkey` 加密备份格式（向下兼容旧版 `.locker` 备份文件）：
 
 ```json
 {
@@ -67,8 +67,8 @@
 }
 ```
 
-- **导出**：进入「设置与备份」→「导出加密备份」，设置至少 4 位的备份密码，保存 `.locker` 文件。
-- **导入并合并**：进入「设置与备份」→「导入并合并记录」，选择 `.locker` 文件并输入备份密码。系统会自动新增缺失记录，并根据 `updatedAt` 时间戳保留较新版本，不会覆盖更新的本地条目。
+- **导出**：进入「设置与备份」→「导出加密备份」，设置至少 4 位的备份密码，保存 `.localkey` 文件。
+- **导入并合并**：进入「设置与备份」→「导入并合并记录」，选择 `.localkey`（或 `.locker`）文件并输入备份密码。系统会自动新增缺失记录，并根据 `updatedAt` 时间戳保留较新版本，不会覆盖更新的本地条目。
 
 ---
 

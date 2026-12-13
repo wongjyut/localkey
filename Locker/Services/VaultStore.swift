@@ -196,7 +196,7 @@ final class VaultStore {
         do {
             let success = try await context.evaluatePolicy(
                 .deviceOwnerAuthenticationWithBiometrics,
-                localizedReason: "解锁 Locker 查看你的密码"
+                localizedReason: "解锁 LocalKey 查看你的密码"
             )
             guard success else { return false }
 
@@ -348,7 +348,7 @@ final class VaultStore {
 
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyyMMdd-HHmm"
-        let filename = "Locker-Backup-\(formatter.string(from: Date())).locker"
+        let filename = "LocalKey-Backup-\(formatter.string(from: Date())).localkey"
         let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent(filename)
         try data.write(to: tempURL, options: .atomic)
         return tempURL

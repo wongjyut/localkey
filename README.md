@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="chrome-extension/icons/icon-128.png" width="72" height="72" alt="Locker Icon" />
+<img src="chrome-extension/icons/icon-128.png" width="72" height="72" alt="LocalKey Icon" />
 
-# Locker
+# LocalKey
 
 **A minimalist, offline-first encrypted password vault across iOS, WeChat Mini Program, and Chrome.**
 
@@ -15,7 +15,7 @@ English | [简体中文](./README.zh-CN.md)
 ## Highlights
 
 - **100% Offline & Local-First** — Zero servers, zero telemetry, zero cloud lock-in. Every credential stays encrypted on your own device.
-- **Byte-for-Byte Cross-Platform Crypto** — All three platforms share identical cryptographic primitives (`PBKDF2-HMAC-SHA256`, 120,000 iterations + `AES-256-GCM` with 12-byte nonce & 16-byte tag), so `.locker` encrypted backups export and merge seamlessly between iOS, WeChat Mini Program, and Chrome.
+- **Byte-for-Byte Cross-Platform Crypto** — All three platforms share identical cryptographic primitives (`PBKDF2-HMAC-SHA256`, 120,000 iterations + `AES-256-GCM` with 12-byte nonce & 16-byte tag), so `.localkey` encrypted backups (backward-compatible with legacy `.locker` files) export and merge seamlessly between iOS, WeChat Mini Program, and Chrome.
 - **Smart Brand & Email-Suffix Recognition** — Automatically populates offline brand icons across all three platforms by inspecting title, URL domain, and email suffixes (supporting 28+ major international & Chinese providers such as Gmail, iCloud, Outlook, Proton, QQ Mail, NetEase 163/126, Foxmail, Feishu, DingTalk, GitHub, Notion, Figma, Alipay, etc.).
 - **Zero-Dependency Web & Mini Program Builds** — Both the Chrome Extension (Manifest V3) and WeChat Mini Program require zero `npm install` and zero build steps.
 
@@ -25,8 +25,8 @@ English | [简体中文](./README.zh-CN.md)
 
 | Platform | Directory | Stack | Key Capabilities |
 | --- | --- | --- | --- |
-| **iOS** | [`Locker/`](./Locker) | SwiftUI · CryptoKit · CommonCrypto · Keychain | Face ID / Touch ID unlock, auto-lock, clipboard auto-clear, password generator, `.locker` backup |
-| **WeChat Mini Program** | [`miniprogram/`](./miniprogram) | Native JS · Pure-JS AES-256-GCM & PBKDF2 | SOTER biometric unlock, zero external dependencies, import/export `.locker` via WeChat chat |
+| **iOS** | [`Locker/`](./Locker) | SwiftUI · CryptoKit · CommonCrypto · Keychain | Face ID / Touch ID unlock, auto-lock, clipboard auto-clear, password generator, `.localkey` backup |
+| **WeChat Mini Program** | [`miniprogram/`](./miniprogram) | Native JS · Pure-JS AES-256-GCM & PBKDF2 | SOTER biometric unlock, zero external dependencies, import/export `.localkey` via WeChat chat |
 | **Chrome Extension** | [`chrome-extension/`](./chrome-extension) | Manifest V3 · Web Crypto API | Command Palette UI (`↑↓`, `Enter`, `⌘C`, `⌘1–9`), Popup + Side Panel, active-tab domain matching & on-demand autofill (`activeTab` only) |
 
 ---
@@ -38,7 +38,7 @@ English | [简体中文](./README.zh-CN.md)
 1. Open `chrome://extensions/` in Chrome (or `edge://extensions/` in Edge).
 2. Enable **Developer mode** in the top-right corner.
 3. Click **Load unpacked** and select the `chrome-extension/` folder.
-4. Pin Locker to your toolbar or press `⌘ + Shift + L` (Windows: `Alt + Shift + L`) to open.
+4. Pin LocalKey to your toolbar or press `⌘ + Shift + L` (Windows: `Alt + Shift + L`) to open.
 
 ### iOS App
 
@@ -54,9 +54,9 @@ English | [简体中文](./README.zh-CN.md)
 
 ---
 
-## Cross-Platform `.locker` Backup & Merge
+## Cross-Platform `.localkey` Backup & Merge
 
-All platforms export and import the same encrypted `.locker` JSON envelope:
+All platforms export and import the same encrypted `.localkey` JSON envelope (legacy `.locker` files remain 100% compatible):
 
 ```json
 {
@@ -67,8 +67,8 @@ All platforms export and import the same encrypted `.locker` JSON envelope:
 }
 ```
 
-- **Export**: Go to **Settings & Backup → Export Encrypted Backup**, set a backup password (≥ 4 characters), and save the `.locker` file.
-- **Import & Merge**: Go to **Settings & Backup → Import & Merge**, choose the `.locker` file, and enter the backup password. New entries are added automatically and newer timestamps win without overwriting more recent local edits.
+- **Export**: Go to **Settings & Backup → Export Encrypted Backup**, set a backup password (≥ 4 characters), and save the `.localkey` file.
+- **Import & Merge**: Go to **Settings & Backup → Import & Merge**, choose the `.localkey` (or `.locker`) file, and enter the backup password. New entries are added automatically and newer timestamps win without overwriting more recent local edits.
 
 ---
 

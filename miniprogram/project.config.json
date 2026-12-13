@@ -1,5 +1,5 @@
 {
-  "description": "Locker 微信小程序（纯本地端到端加密）",
+  "description": "LocalKey 微信小程序（纯本地端到端加密）",
   "packOptions": {
     "ignore": [
       {
@@ -46,6 +46,6 @@
   "compileType": "miniprogram",
   "libVersion": "3.17.2",
   "appid": "wx1b39c91413451579",
-  "projectname": "Locker",
+  "projectname": "LocalKey",
   "condition": {}
 }

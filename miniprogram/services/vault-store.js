@@ -286,7 +286,7 @@ const vaultStore = {
       wx.startSoterAuthentication({
         requestAuthModes: [authMode],
         challenge: challenge,
-        authContent: '解锁 Locker 查看你的记录',
+        authContent: '解锁 LocalKey 查看你的记录',
         success() {
           try {
             activeKey = base64ToBytes(storedKeyB64);
@@ -447,7 +447,7 @@ const vaultStore = {
       pad(now.getHours()) +
       pad(now.getMinutes());
     return {
-      filename: 'Locker-Backup-' + stamp + '.locker',
+      filename: 'LocalKey-Backup-' + stamp + '.localkey',
       content: JSON.stringify(envelope),
     };
   },

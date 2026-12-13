@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Locker",
+  "name": "LocalKey",
   "version": "1.0.0",
-  "description": "极简、离线加密的本地密码库，与 Locker iOS / 微信小程序完全互通，支持一键填充当前网页账号密码。",
+  "description": "极简、离线加密的本地密钥库，与 LocalKey iOS / 微信小程序完全互通，支持一键填充当前网页账号密码。",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -10,7 +10,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "Locker 密码库",
+    "default_title": "LocalKey 密码库",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
@@ -39,7 +39,7 @@
         "default": "Alt+Shift+L",
         "mac": "Command+Shift+L"
       },
-      "description": "打开 Locker 密码库"
+      "description": "打开 LocalKey 密码库"
     }
   }
 }

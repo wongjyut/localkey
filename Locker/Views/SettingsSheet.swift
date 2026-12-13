@@ -70,7 +70,7 @@ struct SettingsSheet: View {
                 } header: {
                     Text("数据备份与迁移")
                 } footer: {
-                    Text("建议定期将 .locker 文件保存到「文件」或电脑。导入时需要输入导出时设置的备份密码。")
+                    Text("建议定期将 .localkey 备份文件保存到「文件」或电脑（兼容旧版 .locker 备份）。导入时需要输入导出时设置的备份密码。")
                 }
 
                 if let days = store.estimatedSigningDaysRemaining {

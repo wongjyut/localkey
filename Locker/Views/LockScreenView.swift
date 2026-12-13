@@ -27,7 +27,7 @@ struct LockScreenView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 10) {
-                        Label("Locker", systemImage: "lock.shield.fill")
+                        Label("LocalKey", systemImage: "lock.shield.fill")
                             .font(.headline)
                             .foregroundStyle(LockerTokens.accent)
                             .padding(.bottom, 8)
